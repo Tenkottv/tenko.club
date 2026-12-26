@@ -1,9 +1,21 @@
 {
-  "mutate": ["site/basket.js"],
+  "mutate": [
+    "site/basket.js",
+    "site/sound.js"
+  ],
   "testRunner": "command",
-  "commandRunner": { "command": "node --test tests/store.test.js" },
+  "commandRunner": {
+    "command": "node build.js && node --test"
+  },
   "coverageAnalysis": "off",
-  "reporters": ["clear-text", "html"],
-  "thresholds": { "high": 100, "low": 90, "break": 90 },
-  "concurrency": 2
+  "reporters": [
+    "clear-text",
+    "html"
+  ],
+  "thresholds": {
+    "high": 100,
+    "low": 90,
+    "break": 90
+  },
+  "concurrency": 4
 }

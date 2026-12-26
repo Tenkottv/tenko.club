@@ -1178,3 +1178,22 @@ body {
     padding-bottom: 8px;
   }
 }
+
+#sound {
+  flex: none;
+  padding: 7px;
+}
+#sound svg {
+  display: block;
+  width: 23px;
+  height: 23px;
+}
+#sound[aria-pressed="false"] .waves,
+#sound[aria-pressed="true"] .muted {
+  display: none;
+}
+@media (max-width: 370px) {
+  .task .time {
+    display: none;
+  }
+}

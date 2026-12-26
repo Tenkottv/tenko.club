@@ -49,6 +49,7 @@ function moreInfo(i) {
   active = i;
   clearInterval(timer);
   const missing = i === -1;
+  if (missing) playCue("error");
   terminal.classList.toggle("error", missing);
   const name = missing ? "Page not found" : names[i];
   const text = missing
@@ -88,6 +89,14 @@ function moreInfo(i) {
     desc.textContent = "";
     timer = setInterval(() => {
       count += 4;
+      if (
+        !missing &&
+        count % 16 === 0 &&
+        !askBox.open &&
+        !quick.open &&
+        menu.hidden
+      )
+        playCue("type");
       desc.textContent = text.slice(0, count);
       if (count >= text.length) clearInterval(timer);
     }, 22);
@@ -135,6 +144,7 @@ function toggleMenu() {
   menu.hidden = !menu.hidden;
 }
 function leaveInfo() {
+  playCue("close");
   if (terminal.classList.contains("error") && location.pathname !== "/") {
     history.replaceState(null, "", "/");
     document.body.removeAttribute("data-missing");
@@ -179,6 +189,7 @@ function minimise(id) {
   sync();
 }
 function shut(id) {
+  playCue("close");
   opened.get(id)?.remove();
   opened.delete(id);
   sync();
@@ -208,6 +219,7 @@ function go(id) {
     leaveInfo();
   }
   if (!Object.hasOwn(titles, id)) return moreInfo(-1);
+  if (id === "folder" || id === "new") playCue("folder");
   if (opened.has(id)) {
     focusWin(id);
     const current = opened.get(id);
@@ -268,6 +280,7 @@ function answer(yes) {
   pending = null;
   askBox.close();
   if (yes) fn();
+  else playCue("close");
 }
 askBox.oncancel = (e) => {
   e.preventDefault();
@@ -290,6 +303,7 @@ document.addEventListener("keydown", (e) => {
   )
     return;
   e.preventDefault();
+  unlock();
   answer(e.key.toLowerCase() === "y");
 });
 function btn(text, action, cls = "out") {
@@ -358,6 +372,7 @@ function emptyBin() {
       (n === 1 ? " item" : " items") +
       " from the Recycle Bin? This cannot be undone.",
     () => {
+      playCue("empty");
       removed.fill(0);
       update();
     },
@@ -401,6 +416,7 @@ function add(i, n) {
   if (basket[i] + n > 99)
     return problem("You can have up to 99 of each product in the cart.");
   ask("CART /ADD", "Add " + n + " × " + names[i] + " to your cart?", () => {
+    playCue("add");
     basket[i] += n;
     update();
     if (!terminal.open) go("cart");
@@ -452,6 +468,7 @@ function moveItem(i, restore) {
       names[i] +
       (restore ? " to cart?" : " to Recycle Bin?"),
     () => {
+      playCue(restore ? "add" : "remove");
       from[i] -= n;
       to[i] += n;
       update();
@@ -605,7 +622,7 @@ function page(id) {
       break;
     case "privacy":
       body = note(
-        "Your basket and Recycle Bin stay in this browser until you clear them or clear site data. This website uses no tracking cookies or analytics. Web hosting providers process requests to serve the site.",
+        "Your sound preference, basket and Recycle Bin stay in this browser until you clear them or clear site data. This website uses no tracking cookies or analytics. Web hosting providers process requests to serve the site.",
       );
       break;
     case "terms":

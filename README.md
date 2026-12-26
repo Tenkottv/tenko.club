@@ -2,9 +2,13 @@
 
 I built the Collection 001 desktop as a coming-soon catalogue. I can browse the three products, switch to their ASCII descriptions, save items locally, remove them and restore or empty the bin. I can tap the confirmation buttons or type Y or N. Orders, prices, personal information forms and payments are disabled.
 
+## Sound effects
+
+I use the pixel speaker beside the basket to mute or enable the interface. The clock hides on narrow phones to leave room for the controls. I play all eight effects at 80% of their original amplitude. Sounds start enabled but wait for interaction. If I open a missing URL directly, the alert waits for my first click. The site remembers my choice on this device. When browser storage is blocked the choice lasts for the current page. Reduced motion also skips the typing taps.
+
 ## Local checks
 
-I use Node 24.15 or later in the Node 24 line. I run `npm ci`, then `npm run check`. This checks JavaScript syntax, creates the deployable site in dist and runs the Node tests. I use `npm run coverage` and `npm run mutate` to check the basket decoder. The DOM tests exercise the built app with jsdom. The coverage report does not measure the embedded browser code. Prettier formats the source. No development package is served to visitors.
+I use Node 24.15 or later in the Node 24 line. I run `npm ci`, then `npm run check`. This checks JavaScript syntax, creates the deployable site in dist and runs the Node tests. I use `npm run coverage` for the browser scripts and `npm run mutate` for the sound engine and basket decoder. I run the assembled scripts in jsdom with a test audio device and check playback in a browser separately. Prettier formats the source. No development package is served to visitors.
 
 ## Editing the collection
 
