@@ -1,0 +1,25 @@
+{
+  "name": "tenko-club",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js",
+    "lint": "node --check site/app.js && node --check site/basket.js && node --check build.js",
+    "check": "npm run lint && npm run build && npm test",
+    "coverage": "node --test --experimental-test-coverage",
+    "mutate": "stryker run"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "10.2.0",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3"
+  },
+  "overrides": {
+    "minimatch": "11.0.27",
+    "qs": "6.17.2"
+  },
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  }
+}

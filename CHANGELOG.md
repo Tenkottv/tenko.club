@@ -1,0 +1,5 @@
+# Changes
+
+## Collection 001 · Unreleased
+
+I replaced the clothing launch concept with the desktop collection. I added a shared More Info and 404 terminal, a T Start icon, a basket that stays on this device, a Recycle Bin and confirmation prompts. I removed illustrative prices, fake orders and disconnected signup forms from the release.
