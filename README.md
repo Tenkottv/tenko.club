@@ -12,6 +12,6 @@ I edit names, descriptions and ASCII portraits in site/products.json. I replace 
 
 ## Release
 
-I publish only dist/ on a static host that serves 404.html with status 404. I keep the concept folder private. I test the host URL, check / and a nested missing path, then verify the basket survives a reload. I keep DNS at GoDaddy. I only point the apex and www at the verified host after approval. I check HTTPS on both names and preserve all unrelated records. If a release fails I can restore the previous deployment. The initial DNS rollback is in docs/decisions/0002-desktop-storefront.md.
+I publish the non-transactional collection on GitHub Pages at https://tenko.club. I run the same checks in pull requests and on main. The Pages workflow publishes only the tested dist artifact from main. DNS stays at GoDaddy. I verify both HTTPS names, check an unknown path returns 404 and test saved items after a reload. I can roll back by reverting a release through a pull request and rerunning the workflow. I keep checkout off Pages under [GitHub’s hosting rules](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
 Before opening orders I need confirmed product specifications, prices, seller details, stock, shipping and returns terms, and a payment provider with trusted server-side pricing and verified order notifications.
