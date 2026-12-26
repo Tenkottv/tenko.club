@@ -5,15 +5,21 @@
   "scripts": {
     "test": "node --test",
     "build": "node build.js",
-    "lint": "node --check site/app.js && node --check site/sound.js && node --check site/basket.js && node --check build.js",
-    "check": "npm run lint && npm run build && npm test",
+    "lint": "node --check site/app.js && node --check site/sound.js && node --check site/basket.js && node --check build.js && node --check cloudflare/worker.js",
+    "check": "npm run lint && npm run build && npm run typecheck && npm test",
     "coverage": "node --test --experimental-test-coverage",
-    "mutate": "stryker run"
+    "mutate": "stryker run",
+    "typecheck": "cd cloudflare && wrangler types && tsc -p tsconfig.json",
+    "staging:db": "cd cloudflare && wrangler d1 migrations apply DB --local",
+    "staging:dev": "npm run build && npm run staging:db && cd cloudflare && wrangler dev --local --ip 127.0.0.1 --port 8787",
+    "staging:check": "npm run build && cd cloudflare && wrangler deploy --dry-run"
   },
   "devDependencies": {
     "@stryker-mutator/core": "10.2.0",
     "jsdom": "31.3.0",
-    "prettier": "3.10.3"
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "wrangler": "4.177.0"
   },
   "overrides": {
     "minimatch": "11.0.27",

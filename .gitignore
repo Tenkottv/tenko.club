@@ -9,3 +9,9 @@ playwright-report/
 .stryker-tmp/
 .DS_Store
 dist/
+
+# Keep local Cloudflare state, generated declarations and credentials private.
+.wrangler/
+.dev.vars*
+.env*
+cloudflare/worker-configuration.d.ts

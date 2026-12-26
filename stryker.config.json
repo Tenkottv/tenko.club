@@ -1,7 +1,8 @@
 {
   "mutate": [
     "site/basket.js",
-    "site/sound.js"
+    "site/sound.js",
+    "cloudflare/worker.js"
   ],
   "testRunner": "command",
   "commandRunner": {

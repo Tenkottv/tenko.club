@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "types": []
+  },
+  "files": ["worker-configuration.d.ts", "worker.js"]
+}

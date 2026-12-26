@@ -8,7 +8,7 @@ I use the pixel speaker beside the basket to mute or enable the interface. The c
 
 ## Local checks
 
-I use Node 24.15 or later in the Node 24 line. I run `npm ci`, then `npm run check`. This checks JavaScript syntax, creates the deployable site in dist and runs the Node tests. I use `npm run coverage` for the browser scripts and `npm run mutate` for the sound engine and basket decoder. I run the assembled scripts in jsdom with a test audio device and check playback in a browser separately. Prettier formats the source. No development package is served to visitors.
+I use Node 24.15 or later in the Node 24 line. I run `npm ci`, then `npm run check`. This checks JavaScript syntax, creates the deployable site in dist, checks the Worker against its generated types and runs the Node tests. I use `npm run coverage` for the covered modules and `npm run mutate` for the Worker, sound engine and basket decoder. I run the assembled scripts in jsdom with a test audio device and check playback in a browser separately. Prettier formats the source. No development package is served to visitors.
 
 ## Editing the collection
 
@@ -23,3 +23,18 @@ Before opening orders I need confirmed product specifications, prices, seller de
 ## Missing pages
 
 I use the More Info terminal to show a 12-line ASCII 404 for unknown paths and hashes. I keep the artwork within 46 columns and use normal-weight characters so the punctuation stays legible. The accessible label reads 404. Collection and Desktop return to working pages.
+
+## Local Cloudflare staging
+
+I use Node 24.15+ in the 24 line and the pinned development tools. No Cloudflare login, customer data, payment credentials or card is needed.
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run staging:check
+npm run staging:dev
+```
+
+I open http://127.0.0.1:8787 and use Ctrl-C to stop. The check packages the Worker in a dry run. The dev command applies pending migrations to local D1 and serves the same ten files with staging headers. I expect `curl --max-time 5 -i http://127.0.0.1:8787/api/health` to return an empty 204 once the catalogue table is readable. A binding failure returns 503. An unknown page shows the terminal with HTTP 404. A POST to checkout returns 405. The basket stays on the device.
+
+I keep local D1 state under cloudflare/.wrangler. I never commit credentials or generated types. I use only the local and dry-run commands above. An actual Wrangler deploy can create remote resources even without a database ID. See [my staging decision and verification notes](docs/decisions/0004-cloudflare-staging.md).
