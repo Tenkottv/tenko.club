@@ -1,0 +1,9 @@
+{
+  "mutate": ["site/basket.js"],
+  "testRunner": "command",
+  "commandRunner": { "command": "node --test tests/store.test.js" },
+  "coverageAnalysis": "off",
+  "reporters": ["clear-text", "html"],
+  "thresholds": { "high": 100, "low": 90, "break": 90 },
+  "concurrency": 2
+}
