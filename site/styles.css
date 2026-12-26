@@ -1158,20 +1158,16 @@ body {
   min-height: 100dvh;
 }
 #cmd.error .ascii {
-  font: bold 30px/1 monospace;
+  font: min(17px, 3.55cqw)/1.1 "Courier New", monospace;
   width: auto;
   transform: none !important;
 }
 #cmd.error .art {
-  height: clamp(145px, 28vh, 340px);
+  container-type: inline-size;
+  height: clamp(155px, 32vh, 340px);
 }
 #cmd.error .buttons {
   flex-wrap: wrap;
-}
-@media (max-width: 820px) {
-  #cmd.error .ascii {
-    font-size: clamp(15px, 4.6vw, 26px);
-  }
 }
 @media (max-width: 700px) {
   .home {

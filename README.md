@@ -15,3 +15,7 @@ I edit names, descriptions and ASCII portraits in site/products.json. I replace 
 I publish the non-transactional collection on GitHub Pages at https://tenko.club. I run the same checks in pull requests and on main. The Pages workflow publishes only the tested dist artifact from main. DNS stays at GoDaddy. I verify both HTTPS names, check an unknown path returns 404 and test saved items after a reload. I can roll back by reverting a release through a pull request and rerunning the workflow. I keep checkout off Pages under [GitHub’s hosting rules](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
 
 Before opening orders I need confirmed product specifications, prices, seller details, stock, shipping and returns terms, and a payment provider with trusted server-side pricing and verified order notifications.
+
+## Missing pages
+
+I use the More Info terminal to show a 12-line ASCII 404 for unknown paths and hashes. I keep the artwork within 46 columns and use normal-weight characters so the punctuation stays legible. The accessible label reads 404. Collection and Desktop return to working pages.

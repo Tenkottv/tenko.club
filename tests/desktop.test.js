@@ -83,6 +83,12 @@ test("a missing path or unknown hash uses the More Info console", (t) => {
     const { el } = load(t, path);
     assert.equal(el("#cmd").open, true);
     assert.equal(el("#exe").textContent, "404.exe");
+    const art = el("#portrait").textContent;
+    assert.match(art, /^[ -~\n]+$/);
+    const rows = art.split("\n");
+    assert.ok(rows.length >= 10);
+    assert.ok(rows.every(row => row.length <= 46));
+    assert.match(art, /[+][#]/);
     assert.equal(el("#portrait").getAttribute("aria-label"), "404");
     assert.equal(el("#cmd .buy").textContent, "[ COLLECTION ]");
     assert.equal(el(".spec pre").hidden, true);
