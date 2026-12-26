@@ -4,7 +4,7 @@ I built the Collection 001 desktop as a coming-soon catalogue. I can browse the 
 
 ## Sound effects
 
-I use the pixel speaker beside the basket to mute or enable the interface. The clock hides on narrow phones to leave room for the controls. Sounds start enabled but wait for interaction. If I open a missing URL directly, the alert waits for my first click. The site remembers my choice on this device. When browser storage is blocked the choice lasts for the current page. Reduced motion also skips the typing taps.
+I use the pixel speaker beside the basket to mute or enable the interface. The clock hides on narrow phones to leave room for the controls. I play all eight effects at 80% of their original amplitude. Sounds start enabled but wait for interaction. If I open a missing URL directly, the alert waits for my first click. The site remembers my choice on this device. When browser storage is blocked the choice lasts for the current page. Reduced motion also skips the typing taps.
 
 ## Local checks
 

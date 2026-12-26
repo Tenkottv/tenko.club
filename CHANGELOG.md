@@ -9,3 +9,5 @@ I added GitHub Pages publishing from main for the non-transactional collection a
 I redrew the 404 digits with twelve rows of printable ASCII and sized them to the terminal so the individual characters stay visible on phones.
 
 I added eight short original interface sounds, including quieter typing taps and a two-note 404 alert. I can switch them off with the taskbar speaker and the site remembers my choice.
+
+I lowered all eight effects by 20% while keeping their relative levels and mute behaviour unchanged.

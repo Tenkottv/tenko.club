@@ -164,6 +164,7 @@ function recordSound(w) {
           assert.ok(this.out);
           const peak = Math.max(...this.buffer.getChannelData().map(Math.abs));
           assert.ok(peak > 0.03 && peak < 0.21);
+          w.lastSamples = this.buffer.getChannelData(0);
           w.played.push(this.buffer.length / 24);
         },
         stop() {
@@ -441,4 +442,30 @@ test("moving a desktop window is silent and keeps the speaker available", (t) =>
   assert.ok(el("#sound"));
   click(".front .title button:first-child");
   assert.equal(el(".front"), null);
+});
+
+test("every effect plays at 80% of its original amplitude", (t) => {
+  const { w, click } = load(t, "", false, recordSound);
+  click(".start");
+  for (const cue of [
+    "click",
+    "folder",
+    "close",
+    "add",
+    "remove",
+    "empty",
+    "error",
+    "type",
+  ]) {
+    w.playCue(cue);
+    const source = readFileSync("site/sounds/" + cue + ".wav").subarray(44);
+    assert.equal(w.lastSamples.length, source.length / 2);
+    assert.ok(
+      w.lastSamples.every(
+        (sample, i) =>
+          sample === Math.fround((source.readInt16LE(i * 2) / 32768) * 0.8),
+      ),
+      cue + " has incorrect gain",
+    );
+  }
 });

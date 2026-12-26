@@ -4,6 +4,7 @@ const soundKey = "tenko.sound";
 let context, playing;
 let clickPending;
 const buffers = new Map();
+const effectGain = 0.8;
 
 function setSound(enabled) {
   speaker.setAttribute("aria-pressed", String(enabled));
@@ -55,7 +56,7 @@ function playCue(name) {
       const buffer = context.createBuffer(1, pcm.length, 24000);
       buffer
         .getChannelData(0)
-        .set(Float32Array.from(pcm, (value) => value / 32768));
+        .set(Float32Array.from(pcm, (value) => (value / 32768) * effectGain));
       buffers.set(name, buffer);
     }
     playing?.stop();
