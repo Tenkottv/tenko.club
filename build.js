@@ -12,6 +12,30 @@ for (const file of [
   "OFL.txt",
 ])
   copyFileSync("site/" + file, "dist/" + file);
+// Embed the short mono PCM effects to avoid network latency on the first tap.
+const samples = {};
+for (const cue of [
+  "click",
+  "folder",
+  "close",
+  "add",
+  "remove",
+  "empty",
+  "error",
+  "type",
+]) {
+  const wav = readFileSync("site/sounds/" + cue + ".wav");
+  if (
+    wav.readUInt16LE(20) !== 1 ||
+    wav.readUInt16LE(22) !== 1 ||
+    wav.readUInt32LE(24) !== 24000 ||
+    wav.readUInt16LE(34) !== 16 ||
+    wav.toString("ascii", 36, 40) !== "data" ||
+    wav.readUInt32LE(40) !== wav.length - 44
+  )
+    throw Error("Expected mono 24 kHz PCM16 for " + cue);
+  samples[cue] = wav.toString("base64", 44);
+}
 const products = JSON.parse(read("products.json"));
 if (
   products.length !== 3 ||
@@ -26,6 +50,11 @@ writeFileSync(
     JSON.stringify(products) +
     ";\n" +
     read("basket.js").replace("export function", "function") +
+    "\n" +
+    "const samples=" +
+    JSON.stringify(samples) +
+    ";\n" +
+    read("sound.js") +
     "\n" +
     read("app.js"),
 );
