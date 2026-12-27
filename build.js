@@ -51,6 +51,8 @@ writeFileSync(
     ";\n" +
     read("basket.js").replace("export function", "function") +
     "\n" +
+    read("launch.js").replaceAll("export function", "function") +
+    "\n" +
     "const samples=" +
     JSON.stringify(samples) +
     ";\n" +

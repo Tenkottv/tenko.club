@@ -2,6 +2,8 @@
 
 ## Collection 001 · Unreleased
 
+I added a white ASCII launch popup to the desktop. It shows TBC until I confirm the launch time. I can reopen it from Start or the taskbar clock.
+
 I replaced the clothing launch concept with the desktop collection. I added a shared More Info and 404 terminal, a T Start icon, a basket that stays on this device, a Recycle Bin and confirmation prompts. I removed illustrative prices, fake orders and disconnected signup forms from the release.
 
 I added GitHub Pages publishing from main for the non-transactional collection and kept the custom domain at GoDaddy.
