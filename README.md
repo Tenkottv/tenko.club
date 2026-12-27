@@ -14,7 +14,7 @@ I use the pixel speaker beside the basket to mute or enable the interface. The c
 
 ## Local checks
 
-I use Node 24.15 or later in the Node 24 line. I run `npm ci`, then `npm run check`. This checks JavaScript syntax, creates the deployable site in dist and runs the Node tests. I use `npm run coverage` for the browser scripts and `npm run mutate` for the sound engine and basket decoder. I run the assembled scripts in jsdom with a test audio device and check playback in a browser separately. Prettier formats the source. No development package is served to visitors.
+I use Node 24.15 or later in the Node 24 line. I run `npm ci`, then `npm run check`. This checks JavaScript syntax, creates the deployable site in dist, checks the Worker against its generated types and runs the Node tests. I use `npm run coverage` for the covered modules and `npm run mutate` for the Worker, stock holds, sandbox checkout, launch timer, sound engine and basket decoder. I run the assembled scripts in jsdom with a test audio device and check playback in a browser separately. Prettier formats the source. No development package is served to visitors.
 
 ## Editing the collection
 
@@ -29,3 +29,34 @@ Before opening orders I need confirmed product specifications, prices, seller de
 ## Missing pages
 
 I use the More Info terminal to show a 12-line ASCII 404 for unknown paths and hashes. I keep the artwork within 46 columns and use normal-weight characters so the punctuation stays legible. The accessible label reads 404. Collection and Desktop return to working pages.
+
+## Local Cloudflare staging
+
+I use Node 24.15+ in the 24 line and the pinned development tools. No Cloudflare login, customer data, payment credentials or card is needed.
+
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run staging:check
+npm run staging:dev
+```
+
+I open http://127.0.0.1:8787 and use Ctrl-C to stop. The check packages the Worker in a dry run. The dev command applies pending migrations to local D1 and serves the same ten files with staging headers. I expect `curl --max-time 5 -i http://127.0.0.1:8787/api/health` to return an empty 204 once the catalogue table is readable. A binding failure returns 503. An unknown page shows the terminal with HTTP 404. A POST to checkout returns 405. The basket stays on the device.
+
+I keep local D1 state under cloudflare/.wrangler. I never commit credentials or generated types. I use only the local and dry-run commands above for development. An actual Wrangler deploy can create remote resources even without a database ID. See [my staging decision and verification notes](docs/decisions/0004-cloudflare-staging.md).
+
+I use the [store launch plan](docs/store-launch.md) to review account access, payments, UK selling requirements, testing and rollback before enabling orders.
+
+### Checking stock holds offline
+
+I run `npm run staging:reservations` after the build to test the [private stock reservation service](docs/decisions/0005-stock-holds.md) with a disposable local D1 database. The test sets example stock and prices inside that temporary database only. It exercises two simultaneous checkout scenarios, an expired basket and a lost response. I can run it repeatedly without a provider account.
+
+My browser basket stays local. Adding an item, removing it, restoring it or emptying the bin has no effect on inventory. There is no public stock-hold or payment endpoint. The three catalogue entries remain unpriced with zero stock until I approve real values.
+
+### Remote staging
+
+I deployed a private Worker with an isolated EU staging database. It has no public URL. I tested it through a remote service binding, verified the catalogue migrations and restored a copy of the database locally. I keep remote IDs and backups outside Git and the site. My [staging runbook](docs/decisions/0006-remote-staging.md) covers checks and recovery. The public website still runs on GitHub Pages with orders closed.
+
+### Testing hosted checkout
+
+I run `npm run staging:checkout` after the build. It uses the official Stripe SDK with an offline transport and a fresh, disposable D1 database. I keep the [sandbox order service](docs/decisions/0007-stripe-sandbox.md) separate from the Worker entry point. The public desktop never calls Stripe. The tests check signed notifications, retries, expiry, rejected requests and a single stock deduction when a payment is reported twice. Only the temporary test database has sample prices. The private Worker and its remote database still use the earlier staging release.

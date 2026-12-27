@@ -2,7 +2,10 @@
   "mutate": [
     "site/basket.js",
     "site/sound.js",
-    "site/launch.js"
+    "site/launch.js",
+    "cloudflare/worker.js",
+    "cloudflare/reservations.js",
+    "cloudflare/checkout.js"
   ],
   "testRunner": "command",
   "commandRunner": {

@@ -13,3 +13,15 @@ I redrew the 404 digits with twelve rows of printable ASCII and sized them to th
 I added eight short original interface sounds, including quieter typing taps and a two-note 404 alert. I can switch them off with the taskbar speaker and the site remembers my choice.
 
 I lowered all eight effects by 20% while keeping their relative levels and mute behaviour unchanged.
+
+I added local Cloudflare staging with a read-only Worker, security headers and an unpriced, zero-stock D1 catalogue. I kept the existing desktop, GitHub Pages release and closed checkout unchanged.
+
+I added private basket validation and temporary stock holds in local D1. My tests use catalogue prices, reserve an entire basket together and handle simultaneous buyers, repricing, lost responses and expired holds. I kept the desktop and public checkout behaviour unchanged.
+
+I provisioned the separate EU staging database, verified its migrations and compared a restored export with the original catalogue. I left the live website and email routing unchanged.
+
+I deployed the private staging Worker on Cloudflare Free. I verified all ten assets, database readiness and blocked checkout through a private binding. No public staging address was enabled.
+
+I added a private Stripe sandbox checkout. A server-priced hold can become one hosted session, and a lost response cannot make the same stock available to another buyer. I kept the desktop and remote staging database unchanged.
+
+I verify signed notifications against Stripe's current session and the reserved products. A paid test order deducts stock and queues a single dispatch record together. Confirmed expiry releases stock. I fixed basket replays so they show the order's actual state, and indexed the open orders to avoid scanning expired baskets.
