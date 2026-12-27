@@ -40,3 +40,9 @@ I open http://127.0.0.1:8787 and use Ctrl-C to stop. The check packages the Work
 I keep local D1 state under cloudflare/.wrangler. I never commit credentials or generated types. I use only the local and dry-run commands above. An actual Wrangler deploy can create remote resources even without a database ID. See [my staging decision and verification notes](docs/decisions/0004-cloudflare-staging.md).
 
 I use the [store launch plan](docs/store-launch.md) to review account access, payments, UK selling requirements, testing and rollback before enabling orders.
+
+### Checking stock holds offline
+
+I run `npm run staging:reservations` after the build to test the [private stock reservation service](docs/decisions/0005-stock-holds.md) with a disposable local D1 database. The test sets example stock and prices inside that temporary database only. It exercises two simultaneous checkout scenarios, an expired basket and a lost response. I can run it repeatedly without a provider account.
+
+My browser basket stays local. Adding an item, removing it, restoring it or emptying the bin has no effect on inventory. There is no public stock-hold or payment endpoint. The three catalogue entries remain unpriced with zero stock until I approve real values.

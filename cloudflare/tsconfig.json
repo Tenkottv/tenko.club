@@ -8,5 +8,5 @@
     "lib": ["ES2024"],
     "types": []
   },
-  "files": ["worker-configuration.d.ts", "worker.js"]
+  "files": ["worker-configuration.d.ts", "worker.js", "reservations.js"]
 }

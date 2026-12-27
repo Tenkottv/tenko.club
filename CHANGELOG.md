@@ -13,3 +13,5 @@ I added eight short original interface sounds, including quieter typing taps and
 I lowered all eight effects by 20% while keeping their relative levels and mute behaviour unchanged.
 
 I added local Cloudflare staging with a read-only Worker, security headers and an unpriced, zero-stock D1 catalogue. I kept the existing desktop, GitHub Pages release and closed checkout unchanged.
+
+I added private basket validation and temporary stock holds in local D1. My tests use catalogue prices, reserve an entire basket together and handle simultaneous buyers, repricing, lost responses and expired holds. I kept the desktop and public checkout behaviour unchanged.
