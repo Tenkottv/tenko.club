@@ -21,3 +21,5 @@ I added private basket validation and temporary stock holds in local D1. My test
 I provisioned the separate EU staging database, verified its migrations and compared a restored export with the original catalogue. I left the live website and email routing unchanged.
 
 I deployed the private staging Worker on Cloudflare Free. I verified all ten assets, database readiness and blocked checkout through a private binding. No public staging address was enabled.
+
+I added a private Stripe sandbox checkout. A server-priced hold can become one hosted session, and a lost response cannot make the same stock available to another buyer. I kept the desktop and remote staging database unchanged.

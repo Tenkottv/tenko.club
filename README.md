@@ -56,3 +56,7 @@ My browser basket stays local. Adding an item, removing it, restoring it or empt
 ### Remote staging
 
 I deployed a private Worker with an isolated EU staging database. It has no public URL. I tested it through a remote service binding, verified the catalogue migrations and restored a copy of the database locally. I keep remote IDs and backups outside Git and the site. My [staging runbook](docs/decisions/0006-remote-staging.md) covers checks and recovery. The public website still runs on GitHub Pages with orders closed.
+
+### Testing hosted checkout
+
+I run `npm run staging:checkout` after the build. It uses the official Stripe SDK with an offline transport and a fresh, disposable D1 database. I keep the [sandbox order service](docs/decisions/0007-stripe-sandbox.md) separate from the Worker entry point. The public desktop never calls Stripe. My test values are not catalogue prices.
