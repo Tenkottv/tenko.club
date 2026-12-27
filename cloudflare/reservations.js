@@ -73,15 +73,16 @@ const reserve = `
   ON CONFLICT(attempt_id) DO NOTHING`;
 
 const lookup = `
-  SELECT h.basket, h.expires_at AS expiresAt, h.expires_at <= unixepoch() AS expired,
+  SELECT h.basket, h.expires_at AS expiresAt,
+         coalesce(o.state, CASE WHEN h.expires_at <= unixepoch() THEN 'expired' END) AS lifecycle,
          h.subtotal_pence AS subtotalPence, json_extract(line.value, '$.sku') AS sku,
          json_extract(line.value, '$.quantity') AS quantity,
          json_extract(line.value, '$.unitPence') AS unitPence
-  FROM stock_holds h, json_each(h.lines) AS line
+  FROM stock_holds h LEFT JOIN sandbox_orders o USING(attempt_id), json_each(h.lines) AS line
   WHERE h.attempt_id = ?1 ORDER BY sku`;
 
 /**
- * @typedef {{basket:string, expiresAt:number, expired:number, subtotalPence:number,
+ * @typedef {{basket:string, expiresAt:number, lifecycle:string|null, subtotalPence:number,
  *            sku:string, quantity:number, unitPence:number}} HoldLine
  * @param {D1Database} db
  * @param {string} attemptId
@@ -99,7 +100,7 @@ export async function reserveBasket(db, attemptId, items) {
     const hold = results[0];
     if (!hold) return { status: "unavailable" };
     if (hold.basket !== basket) return { status: "conflict" };
-    if (hold.expired) return { status: "expired" };
+    if (hold.lifecycle) return { status: hold.lifecycle };
     return {
       status: "held",
       expiresAt: hold.expiresAt,

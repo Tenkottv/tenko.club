@@ -109,7 +109,11 @@ test("private reservation service uses atomic local D1 statements", async (t) =>
       sku,
     ).run();
   const unavailable = { status: "unavailable" };
-  const migrations = ["0001_catalogue", "0002_stock_holds"];
+  const migrations = [
+    "0001_catalogue",
+    "0002_stock_holds",
+    "0003_sandbox_orders",
+  ];
   for (const file of migrations) {
     const sql = readFileSync("cloudflare/migrations/" + file + ".sql", "utf8");
     await db.batch(unstable_splitSqlQuery(sql).map((s) => db.prepare(s)));

@@ -14,7 +14,7 @@ I use the pixel speaker beside the basket to mute or enable the interface. The c
 
 ## Local checks
 
-I use Node 24.15 or later in the Node 24 line. I run `npm ci`, then `npm run check`. This checks JavaScript syntax, creates the deployable site in dist, checks the Worker against its generated types and runs the Node tests. I use `npm run coverage` for the covered modules and `npm run mutate` for the Worker, sound engine and basket decoder. I run the assembled scripts in jsdom with a test audio device and check playback in a browser separately. Prettier formats the source. No development package is served to visitors.
+I use Node 24.15 or later in the Node 24 line. I run `npm ci`, then `npm run check`. This checks JavaScript syntax, creates the deployable site in dist, checks the Worker against its generated types and runs the Node tests. I use `npm run coverage` for the covered modules and `npm run mutate` for the Worker, stock holds, sandbox checkout, launch timer, sound engine and basket decoder. I run the assembled scripts in jsdom with a test audio device and check playback in a browser separately. Prettier formats the source. No development package is served to visitors.
 
 ## Editing the collection
 
@@ -59,4 +59,4 @@ I deployed a private Worker with an isolated EU staging database. It has no publ
 
 ### Testing hosted checkout
 
-I run `npm run staging:checkout` after the build. It uses the official Stripe SDK with an offline transport and a fresh, disposable D1 database. I keep the [sandbox order service](docs/decisions/0007-stripe-sandbox.md) separate from the Worker entry point. The public desktop never calls Stripe. My test values are not catalogue prices.
+I run `npm run staging:checkout` after the build. It uses the official Stripe SDK with an offline transport and a fresh, disposable D1 database. I keep the [sandbox order service](docs/decisions/0007-stripe-sandbox.md) separate from the Worker entry point. The public desktop never calls Stripe. The tests check signed notifications, retries, expiry, rejected requests and a single stock deduction when a payment is reported twice. Only the temporary test database has sample prices. The private Worker and its remote database still use the earlier staging release.

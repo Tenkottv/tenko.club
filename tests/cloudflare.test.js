@@ -197,3 +197,16 @@ test("binding failures return no details and log only a fixed event", async (t) 
     [[{ event: "binding_unavailable" }], [{ event: "binding_unavailable" }]],
   );
 });
+
+test("availability uses indexed holds and open orders without scanning history", (t) => {
+  const db = catalogue(t);
+  db.exec(read("cloudflare/migrations/0002_stock_holds.sql"));
+  db.exec(read("cloudflare/migrations/0003_sandbox_orders.sql"));
+  const plan = db
+    .prepare("EXPLAIN QUERY PLAN SELECT units FROM held_stock WHERE sku=?")
+    .all("arc-pocket")
+    .map((row) => row.detail)
+    .join("\n");
+  assert.match(plan, /USING INDEX stock_holds_by_expiry/);
+  assert.match(plan, /USING (?:COVERING )?INDEX sandbox_open_orders/);
+});

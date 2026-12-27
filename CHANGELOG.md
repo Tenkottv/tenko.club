@@ -23,3 +23,5 @@ I provisioned the separate EU staging database, verified its migrations and comp
 I deployed the private staging Worker on Cloudflare Free. I verified all ten assets, database readiness and blocked checkout through a private binding. No public staging address was enabled.
 
 I added a private Stripe sandbox checkout. A server-priced hold can become one hosted session, and a lost response cannot make the same stock available to another buyer. I kept the desktop and remote staging database unchanged.
+
+I verify signed notifications against Stripe's current session and the reserved products. A paid test order deducts stock and queues a single dispatch record together. Confirmed expiry releases stock. I fixed basket replays so they show the order's actual state, and indexed the open orders to avoid scanning expired baskets.
