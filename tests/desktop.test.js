@@ -53,6 +53,90 @@ function load(t, path = "", blocked = false, prepare = () => {}) {
     key: (key) => d.dispatchEvent(new w.KeyboardEvent("keydown", { key })),
   };
 }
+test("policy centre opens all documents, including the cancellation form", (t) => {
+  const { el, click, w } = load(t, "#policies");
+  const topics = {
+    shipping: /3\.75/,
+    returns: /14 days/,
+    terms: /Order and pay/,
+    care: /direct food contact/,
+    privacy: /IP address/,
+    complaints: /complaint/,
+    contact: /Remember/,
+  };
+  assert.equal(w.document.querySelectorAll(".policy-index button").length, 7);
+  for (const [id, expected] of Object.entries(topics)) {
+    click(`.policy-index [data-page="${id}"]`);
+    assert.equal(el(".front").dataset.app, id);
+    assert.match(el(".front").textContent.replace(/\s+/g, " "), expected);
+    assert.equal(el(".front .policy-back").textContent, "← Policy Centre");
+    click(".front .policy-back");
+    assert.equal(el(".front").dataset.app, "policies");
+  }
+  assert.match(el('[data-app="returns"] .pane').textContent, /30 days/);
+  assert.match(el('[data-app="returns"] .pane').textContent, /notice that I/);
+  assert.match(
+    el('[data-app="shipping"]').textContent,
+    /International Tracked/,
+  );
+  assert.match(el('[data-app="shipping"]').textContent, /15\.85/);
+  assert.match(el('[data-app="privacy"]').textContent, /ICO/);
+  assert.match(el('[data-app="terms"]').textContent, /statutory rights/);
+  assert.equal(el(".policy-index").querySelector("form"), null);
+  assert.equal(el(".front h2").textContent, "Policy Centre");
+  assert.equal(el(".front .policy-back"), null);
+  assert.equal(el(".front .pane").firstChild, el(".front .paper"));
+  for (const [id, title] of Object.entries({
+    terms: "Terms of service",
+    care: "Materials & care",
+    complaints: "Contact & complaints",
+    returns: "Returns & refunds",
+  }))
+    assert.equal(el(`[data-app="${id}"] h2`).textContent, title);
+});
+
+test("help, product and about links open the named destination", (t) => {
+  const { el, click } = load(t, "#about");
+  assert.match(
+    el(".front .paper").textContent,
+    /chrome vinyl trim\.Explore Collection 001 · Contact & complaints/,
+  );
+  click(".front .paper button:last-child");
+  assert.equal(el(".front").dataset.app, "complaints");
+  click('[data-app="about"] .link');
+  assert.equal(el(".front").dataset.app, "folder");
+  click(".file");
+  click(".front .paper .link");
+  assert.equal(el(".front").dataset.app, "care");
+  const help = load(t, "#help");
+  help.click(".front .link");
+  assert.equal(help.el(".front").dataset.app, "policies");
+});
+
+test("materials are a separate terminal section on all three products only", (t) => {
+  for (const path of ["#p0", "#p1", "#p2"]) {
+    const { el, click, w } = load(t, path);
+    assert.match(
+      el(".front .paper").textContent,
+      /Matte Black \/ Chrome effect/,
+    );
+    assert.equal(el(".front .paper .link").textContent, "Materials & care");
+    click(".front .actions > button:last-child");
+    assert.equal(el(".materials").hidden, false);
+    assert.match(
+      el(".materials").textContent,
+      /MATERIALS\s+PET-G \(FDM\)\s+Chrome vinyl trim/,
+    );
+    assert.doesNotMatch(el("#description").textContent, /FDM|PET-G/);
+    click(".materials button");
+    assert.equal(el(".front").dataset.app, "care");
+    assert.equal(el("#cmd").open, false);
+    w.location.hash = "missing";
+    w.dispatchEvent(new w.HashChangeEvent("hashchange"));
+    assert.ok(el(".materials").hidden);
+  }
+});
+
 test("launch opens only on the desktop and can be reopened on phones", (t) => {
   for (const path of ["", "#folder", "404", "#unknown"]) {
     const { el, click, w } = load(t, path);
@@ -92,7 +176,10 @@ test("launch handles invalid dates and updates from the wall clock", (t) => {
   panel.dataset.launch = "1970-01-02T01:02:03Z";
   click(".time");
   const art = el("#launchTimer pre");
-  assert.equal(el("#launchTimer small").textContent, "DAYS : HOURS : MINS : SECS");
+  assert.equal(
+    el("#launchTimer small").textContent,
+    "DAYS : HOURS : MINS : SECS",
+  );
   assert.equal(el("#launchTimer strong").textContent, "TIME TO LAUNCH");
   assert.equal(art.style.getPropertyValue("--columns"), "37");
   cancelled.length = 0;
@@ -120,8 +207,112 @@ test("launch handles invalid dates and updates from the wall clock", (t) => {
   assert.match(panel.textContent, /LAUNCH TIME REACHED/);
 });
 
+const basketKey = "tenko.collection001.v1";
+const soundKey = "tenko.sound";
+const rememberBasket = (w) =>
+  w.localStorage.setItem(basketKey + ".remember", "yes");
+const rememberSound = (w) =>
+  w.localStorage.setItem(soundKey + ".remember", "yes");
+
+test("storage choices are independent, reversible and ignore old unapproved records", (t) => {
+  const { w, el, click, key } = load(t, "#contact", false, (w) => {
+    recordSound(w);
+    w.localStorage.setItem(basketKey, "[[4,0,0],[0,0,0]]");
+    w.localStorage.setItem(soundKey, "off");
+  });
+  const store = w.localStorage;
+  const items = '[data-remember="basket"]';
+  const sounds = '[data-remember="sound"]';
+  assert.equal(el(items).checked, false);
+  assert.equal(el(sounds).checked, false);
+  assert.equal(el("#count").textContent, "0");
+  assert.equal(el("#sound").title, "Mute sounds");
+  click("#sound");
+  click("#sound");
+  assert.equal(store.getItem(soundKey), "off");
+  click(".launch");
+  click(".file");
+  click(".primary");
+  key("y");
+  assert.equal(store.getItem(basketKey), "[[4,0,0],[0,0,0]]");
+  click(items);
+  assert.equal(store.getItem(basketKey), "[[1,0,0],[0,0,0]]");
+  assert.equal(store.getItem(basketKey + ".remember"), "yes");
+  assert.equal(store.getItem(soundKey), "off");
+  click(sounds);
+  assert.equal(store.getItem(soundKey), "on");
+  assert.equal(store.getItem(soundKey + ".remember"), "yes");
+  click(items);
+  assert.equal(store.getItem(basketKey), null);
+  assert.equal(store.getItem(basketKey + ".remember"), null);
+  assert.equal(el("#count").textContent, "1");
+  assert.equal(store.getItem(soundKey), "on");
+  click(sounds);
+  assert.equal(store.length, 0);
+  assert.match(el(".storage-status").textContent, /removed/);
+  w.dispatchEvent(new w.StorageEvent("storage", { key: basketKey }));
+  assert.equal(el("#count").textContent, "1");
+  w.dispatchEvent(
+    new w.StorageEvent("storage", { key: soundKey, newValue: "off" }),
+  );
+  assert.equal(el("#sound").title, "Mute sounds");
+});
+
+test("unrelated tab updates preserve the active controls, local basket and mute", (t) => {
+  const { w, el, click, key } = load(t, "#contact", false, recordSound);
+  click('[data-remember="sound"]');
+  click(".launch");
+  click(".file");
+  click(".primary");
+  key("y");
+  const control = el('[data-remember="sound"]');
+  w.dispatchEvent(
+    new w.StorageEvent("storage", { key: "unrelated", newValue: "off" }),
+  );
+  assert.equal(el("#count").textContent, "1");
+  assert.equal(el("#sound").title, "Mute sounds");
+  assert.equal(el('[data-remember="sound"]'), control);
+  w.dispatchEvent(new w.StorageEvent("storage", { key: null }));
+  assert.equal(el("#count").textContent, "0");
+});
+
+test("storage handles permission updates, muted saves, blocked access and quota errors", (t) => {
+  const { w, el, click } = load(t, "#contact", false, recordSound);
+  const items = '[data-remember="basket"]';
+  const sounds = '[data-remember="sound"]';
+  click("#sound");
+  click(sounds);
+  assert.equal(w.localStorage.getItem(soundKey), "off");
+  assert.equal(el(".storage-status").textContent, "Saved on this device.");
+  rememberBasket(w);
+  w.dispatchEvent(
+    new w.StorageEvent("storage", { key: basketKey + ".remember" }),
+  );
+  assert.equal(el(items).checked, true);
+  assert.equal(el(sounds).checked, true);
+  w.localStorage.clear();
+  w.dispatchEvent(new w.StorageEvent("storage", { key: null }));
+  assert.equal(el(items).checked, false);
+  assert.equal(el(sounds).checked, false);
+  const warnings = [];
+  w.console.warn = (message) => warnings.push(message);
+  w.Storage.prototype.setItem = () => {
+    throw new Error("quota");
+  };
+  click(items);
+  assert.equal(el(items).checked, false);
+  assert.equal(
+    el(".storage-status").textContent,
+    "Could not update storage. Check your browser settings.",
+  );
+  assert.deepEqual(warnings, ["storage_choice_unavailable"]);
+  const blocked = load(t, "#contact", true);
+  assert.ok(blocked.el(items).disabled);
+  assert.ok(blocked.el(sounds).disabled);
+});
+
 test("More Info, basket, bin and Start preserve context", (t) => {
-  const { w, el, click, key } = load(t, "#folder");
+  const { w, el, click, key } = load(t, "#folder", false, rememberBasket);
   click(".file");
   click(".front .actions > button:last-child");
   assert.equal(el("#product").textContent, "Arc Pocket");
@@ -185,7 +376,7 @@ test("storage failures still allow browsing and warn on save", (t) => {
   assert.equal(el("#count").textContent, "1");
 });
 test("updates in another tab cancel stale removals and enforce limits", (t) => {
-  const { el, click, key, w } = load(t, "#p1");
+  const { el, click, key, w } = load(t, "#p1", false, rememberBasket);
   click(".primary");
   key("y");
   click(".front .row > button");
@@ -242,7 +433,10 @@ function recordSound(w) {
   };
 }
 test("sound follows completed actions and respects mute", (t) => {
-  const { w, el, click, key } = load(t, "", false, recordSound);
+  const { w, el, click, key } = load(t, "", false, (w) => {
+    rememberSound(w);
+    recordSound(w);
+  });
   assert.deepEqual(w.played, []);
   click(".launch");
   assert.deepEqual(w.played, [125]);
@@ -277,6 +471,7 @@ test("sound follows completed actions and respects mute", (t) => {
 test("saved mute is read before a 404 and storage failures are nonfatal", (t) => {
   const { w, el, click } = load(t, "404", false, (w) => {
     recordSound(w);
+    rememberSound(w);
     w.localStorage.setItem("tenko.sound", "off");
   });
   assert.equal(el("#sound").getAttribute("aria-pressed"), "false");
@@ -307,7 +502,10 @@ test("audio failure cannot interrupt an add", (t) => {
   assert.equal(el("#sound").disabled, true);
 });
 test("404 waits for first interaction, and mute sync is silent", (t) => {
-  const { click, el, w } = load(t, "404", false, recordSound);
+  const { click, el, w } = load(t, "404", false, (w) => {
+    rememberSound(w);
+    recordSound(w);
+  });
   assert.deepEqual(w.played, []);
   click("#portrait");
   assert.deepEqual(w.played, [290]);
