@@ -49,4 +49,4 @@ My browser basket stays local. Adding an item, removing it, restoring it or empt
 
 ### Remote staging
 
-I keep the shared staging database isolated from local tests. I verified the catalogue migrations and a local restore of its export. I keep remote IDs and backups outside Git and the site. My [staging runbook](docs/decisions/0006-remote-staging.md) covers checks and recovery. The public website still runs on GitHub Pages with orders closed.
+I deployed a private Worker with an isolated EU staging database. It has no public URL. I tested it through a remote service binding, verified the catalogue migrations and restored a copy of the database locally. I keep remote IDs and backups outside Git and the site. My [staging runbook](docs/decisions/0006-remote-staging.md) covers checks and recovery. The public website still runs on GitHub Pages with orders closed.

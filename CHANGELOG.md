@@ -17,3 +17,5 @@ I added local Cloudflare staging with a read-only Worker, security headers and a
 I added private basket validation and temporary stock holds in local D1. My tests use catalogue prices, reserve an entire basket together and handle simultaneous buyers, repricing, lost responses and expired holds. I kept the desktop and public checkout behaviour unchanged.
 
 I provisioned the separate EU staging database, verified its migrations and compared a restored export with the original catalogue. I left the live website and email routing unchanged.
+
+I deployed the private staging Worker on Cloudflare Free. I verified all ten assets, database readiness and blocked checkout through a private binding. No public staging address was enabled.

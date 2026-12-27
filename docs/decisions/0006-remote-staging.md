@@ -1,6 +1,6 @@
 # 6. Separate the staging database from public hosting
 
-I provisioned an isolated Cloudflare D1 database on 27 December 2026. I wanted to verify the real migration and recovery path before receiving orders. I kept the existing catalogue, DNS, email routing and GitHub Pages deployment unchanged. No customer or payment data is in this database.
+I provisioned an isolated Cloudflare D1 database and deployed a private Worker on 27 December 2026. I wanted to verify the real migration and recovery path before receiving orders. I kept the existing catalogue, DNS, email routing and GitHub Pages deployment unchanged. No customer or payment data is in this database.
 
 ## Hosting and access
 
@@ -42,9 +42,27 @@ For the initial empty database I reviewed the two pending files before running `
 - I ran `npm run check` at revision 389734d. All 39 tests passed. I checked both configurations with a dry run. Both packaged ten assets with DB and ASSETS bindings. The tests and mutation results for this revision are in [my reservation checks](0005-stock-holds.md#verification-record).
 - I verified both [migrations](https://developers.cloudflare.com/d1/reference/migrations/) in the remote history and found no pending migrations. The remote integrity check returned ok. Arc Pocket, Twin Dock and Orbit Tray each had a null price and zero stock. No holds existed. The database used the expiry index for active stock.
 - I verified the availability of a [Time Travel](https://developers.cloudflare.com/d1/reference/time-travel/) recovery point. I restored a [remote SQL export](https://developers.cloudflare.com/d1/best-practices/import-export-data/) into a separate in-memory SQLite database. I compared the two tables, view, index, migration list and catalogue rows with a clean local migration. The schema and data matched. Integrity and foreign-key checks passed. I did not roll back the hosted database. A complete recovery drill on a separate hosted database remains a launch check.
-- I confirmed that the Worker had zero published versions and zero deployments at this checkpoint. The database is independent of Worker deployment. I will confirm account readiness, inspect the exact target and check [Workers hosts](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/), [version URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/) and custom routes before treating staging as private and ready.
-- I used the included [D1 allowance](https://developers.cloudflare.com/d1/platform/pricing/) and did not start a paid subscription. I will check usage and the actual plan before increasing traffic. I have not enabled customer-facing writes, scheduled jobs or payment processing.
+- I confirmed that the staging target had zero versions and zero deployments before I published the first version. I checked the account, plan, database identity, asset list and deployment settings again after email verification.
+- I confirmed Workers Free as the current plan and used the included [D1 allowance](https://developers.cloudflare.com/d1/platform/pricing/). I did not start a paid subscription. I will check usage and the actual plan before increasing traffic. I have not enabled customer-facing writes, scheduled jobs or payment processing.
+
+## First private deployment
+
+I ran `npm run check` at revision ebae6da and all 39 tests passed. I ran `wrangler deploy --config .wrangler/tenko-staging.jsonc --dry-run` with Wrangler 4.177.0 and verified the asset list and bindings. After those checks I used the same configuration for deployment. Wrangler reported no targets. I checked the deployment and version lists, then inspected the active version with `wrangler versions view`. Version 1 had the full deployment allocation, the ASSETS binding and the exact D1 ID I expected. This allocation applies only to the staging Worker.
+
+I checked the Domains tab for the staging Worker. The [default Worker URL](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) and [preview URLs](https://developers.cloudflare.com/workers/versions-and-deployments/version-urls/) were both off. There were no custom domains or zone routes. I also checked that the dashboard showed Ready and No URLs enabled. The public website stayed on GitHub Pages.
+
+I tested the deployed version through a [remote service binding](https://developers.cloudflare.com/workers/development-testing/#remote-bindings). For this check I used a temporary local configuration with a single service binding named STAGING targeting tenko-club-staging, with `remote` true. I opened it using [getPlatformProxy](https://developers.cloudflare.com/workers/wrangler/api/#getplatformproxy) with remote bindings enabled, no environment files and persistence off. I sent only the checks below through the binding, with a nine-second request timeout, then disposed of the proxy. I did not enable a temporary public route.
+
+| Check | Observed result |
+| --- | --- |
+| GET and HEAD /api/health | Both returned 204 with empty bodies, confirming that the Worker could read the remote products table. |
+| GET and POST /api/checkout | GET returned 404. POST returned 405 with Allow set to GET and HEAD. Both bodies were empty. |
+| The homepage, eight supporting assets and a missing nested path | The first nine returned 200. The missing path returned 404. All ten response bodies matched the corresponding local files by SHA-256. |
+| Response controls | All 14 responses denied framing and indexing and disabled content sniffing. All API responses set no-store. |
+| After the checks | D1 still had three unpriced products, zero stock and zero holds. Both public HTTPS names returned 200. Authoritative DNS and the three mail exchangers were unchanged. |
+
+The service binding tests cover internal application behaviour. I still need authenticated browser access and staff access checks before sharing any staging address. The reservation service remains private to local tests. I have not connected it to an HTTP route or payment session.
 
 ## Recovery
 
-I can stop deployment activity and leave the database unused. Reverting the Git branch does not undo hosted resources. I will preserve the database and migration history, verify recovery on a separate copy and use a reviewed forward change for any schema correction. I will get explicit approval before deleting stored data or changing production.
+I can keep both public URL switches off, leave the Worker unrouted and stop calling it. This is the first deployment, so there is no previous Worker version to switch to. For later releases I will verify the prior version and schema compatibility before moving staging traffic back. Reverting the Git branch does not undo hosted resources. I will preserve the database and migration history, verify recovery on a separate copy and use a reviewed forward change for any schema correction. I will get explicit approval before deleting stored data or changing production.
