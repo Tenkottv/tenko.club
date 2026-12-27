@@ -10,6 +10,8 @@ I open More Info to see MATERIALS beneath the description. I use PET-G (FDM) and
 
 I keep basket and speaker changes in memory unless I enable their separate options in Storage. Turning an option on saves the current state over any earlier copy. Turning it off removes the saved copy. Older records without permission are ignored. I can clear site data in the browser to remove all records. The two choices use the matching storage key with a .remember suffix.
 
+For Great Britain I allow 14 calendar days from acceptance to delivery, including making, finishing and packing. I check capacity and carrier cut-offs before accepting an order. The cancellation window is separate. I treat the coffee tool station as storage for a cooled, dry portafilter until I validate the production assembly under tamping loads.
+
 ## Launch timer
 
 I show the launch date as white ASCII on black when the desktop first opens. I can dismiss it with × or Escape and reopen it from Start → Launch timer or the taskbar clock. Direct links and missing pages keep their own view.

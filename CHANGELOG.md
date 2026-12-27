@@ -2,6 +2,8 @@
 
 ## Collection 001 · Unreleased
 
+I set the proposed Great Britain delivery window to 14 calendar days including production and postage. I clarified that the coffee tool station is for storing cooled equipment pending physical tamping tests.
+
 I added a seven-section Policy Centre, proposed delivery rates and cancellation wording. I separated the PET-G and chrome vinyl specification from each product description and linked the care guide. I made basket and sound persistence independent opt-ins. Existing saved information without permission is ignored and enabling storage replaces it with the current state. Orders remain closed.
 
 I added a white ASCII launch popup to the desktop. It shows TBC until I confirm the launch time. I can reopen it from Start or the taskbar clock.

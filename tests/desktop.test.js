@@ -53,6 +53,25 @@ function load(t, path = "", blocked = false, prepare = () => {}) {
     key: (key) => d.dispatchEvent(new w.KeyboardEvent("keydown", { key })),
   };
 }
+test("delivery covers making through arrival and cancellation starts separately", (t) => {
+  const readPolicy = (id) =>
+    load(t, "#" + id).el(".front .paper").textContent.replace(/\s+/g, " ");
+  for (const id of ["terms", "shipping"]) {
+    const copy = readPolicy(id);
+    assert.match(copy, /within 14 calendar days of accepting your order/);
+    assert.match(copy, /making, finishing, packing and delivery/);
+    assert.doesNotMatch(copy, /stocked items|within 30 days|additional production time/i);
+  }
+  assert.match(readPolicy("returns"), /14 days after the day you .* receives it/);
+});
+
+test("care separates portafilter storage from unverified tamping use", (t) => {
+  const text = load(t, "#care").el(".front .paper").textContent.replace(/\s+/g, " ");
+  assert.match(text, /cooled, dry portafilter/);
+  assert.match(text, /Do not tamp on the station/);
+  assert.match(text, /PET-G \(FDM\).*Chrome vinyl trim/);
+});
+
 test("policy centre opens all documents, including the cancellation form", (t) => {
   const { el, click, w } = load(t, "#policies");
   const topics = {

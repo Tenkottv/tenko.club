@@ -22,6 +22,18 @@ I checked three actual listings. [Creative 3D Prints UK](https://creative3dprint
 
 I assume passive indoor organisers for dry items. The [GB safety test](https://www.gov.uk/government/publications/general-product-safety-regulations-2005/general-product-safety-regulations-2005-great-britain) covers normal and reasonably foreseeable use. I do not have to promise zero risk or list every deliberate misuse. I must still address foreseeable knocks, spills, falls, snagging, heat and loose parts. I will not show a hot mug, exposed food or hot coffee equipment resting on one unless I validate that use. If the intended use changes I will reassess the design and relevant food-contact rules.
 
+## Delivery and the coffee station
+
+I chose one 14-calendar-day window from acceptance through arrival in Great Britain. I count weekends and holidays and work backwards from delivery to allow for carrier cut-offs and finishing. The agreed time matters under [Consumer Rights Act section 28](https://www.legislation.gov.uk/ukpga/2015/15/section/28). I do not add another 14 days to make the item or use the statutory 30-day default as an extension. I leave cancellation and faulty-goods periods separate.
+
+I reviewed Midnight Orbit R2 as the likely station, without equating it to any of the three catalogue SKUs. The design has a slotted support ledge above an arch, optional size inserts and a separate sliding handle rest. Fit checks establish clearance only. The PET-G profile uses four walls and 15% gyroid. These settings alone do not establish a load rating. [QIDI’s material data](https://qidi3d.com/products/petg-rapido) describes a particular formulation. Its heat deflection figure is not a safe contact temperature for this assembly.
+
+For context, [Breville’s Bambino manual](https://assets.breville.com/BES450/BES450_USCM_IB_M26_LR.pdf#page=11) describes a tamp of about 15–20 kg-force, roughly 150–200 N. That is an example of use, not a proof load or certification criterion. [Pesado](https://pesado585.com/products/pesado-tamping-station) uses a non-slip base and silicone contact points. Neither source validates my assembly.
+
+Before claiming tamping suitability I would have a competent tester check the final prints, fitted feet and every supported head, insert and handle geometry. Confirm that the metal rim bears evenly, spouts clear, the handle rest cannot shift or lever the head up, and the load transfers through the body to the counter. Use a guarded fixture and a calibrated force gauge. Define a justified test margin, expected repetitions, temperatures, moisture and deflection limits before testing. Include centred and off-centre loads and inspect for rocking, slip, flex, cracks, layer separation, insert movement and permanent set. Keep hands clear of loaded parts. If the arch deflects, consider a direct support down to the base that preserves spout clearance. Recheck all affected configurations after changes. I have not tested a physical sample.
+
+I ran `node --test --test-name-pattern="delivery covers|care separates" tests/desktop.test.js` against the build before and after the copy change. Both tests failed on the old wording and both passed after rebuilding. `npm run check` passed all 65 tests, lint, build and typechecks. `npm run coverage` reported 100% lines, functions and branches. No runtime JavaScript changed in this follow-up.
+
 ## My batch release sheet
 
 I duplicate this section per design and revision. A warning cannot fix an unsafe design. I hold any failed or unassessed batch and get specialist advice if I cannot establish the risk.
