@@ -29,4 +29,4 @@ I used Node 24.24.0, Wrangler 4.177.0 and TypeScript 6.0.3. I checked [Worker ty
 
 ## Rollback
 
-I stop the local runtime and revert the change through a pull request. I leave its local database intact. There is no production deployment or remote migration to undo. If I later deploy, I keep the previous Worker version and compatible schema available, restore into an isolated copy first and reconcile orders before reopening writes. I never use a database rollback as a refund.
+I stop the local runtime and revert the change through a pull request. I leave its local database intact. This local step made no remote changes. I recorded the later [staging database setup and recovery](0006-remote-staging.md) separately. If I later deploy, I keep the previous Worker version and compatible schema available, restore into an isolated copy first and reconcile orders before reopening writes. I never use a database rollback as a refund.
