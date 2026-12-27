@@ -1197,3 +1197,59 @@ body {
     display: none;
   }
 }
+
+#launchTimer {
+  width: min(94vw, 490px);
+  max-height: 94dvh;
+  padding: 5px;
+  box-shadow:
+    inset 2px 2px white,
+    inset -2px -2px #111,
+    inset -4px -4px #777,
+    5px 6px #0005;
+}
+#launchTimer::backdrop {
+  background: #0023231a;
+}
+#launchTitle {
+  font:
+    bold clamp(13px, 4vw, 15px) Tahoma,
+    Arial,
+    sans-serif;
+}
+#launchTimer button {
+  min-width: 32px;
+  min-height: 30px;
+}
+#launchTimer section {
+  container-type: inline-size;
+  margin-top: 4px;
+  padding: 18px 6px;
+  background: #000;
+  color: #fff;
+  text-align: center;
+  font:
+    15px/1.25 "Courier New",
+    monospace;
+}
+#launchTimer strong {
+  letter-spacing: 2px;
+}
+#launchTimer pre {
+  --cell: min(5cqw, calc(156cqw / var(--columns, 26)));
+  font:
+    bold max(12px, var(--cell))/1 "Courier New",
+    monospace;
+  letter-spacing: min(0px, calc((var(--cell) - 12px) * 0.6));
+  margin: 14px auto 18px;
+}
+#launchTimer small {
+  font-size: clamp(12px, 3.4cqw, 14px);
+}
+@media (min-width: 701px) and (min-height: 800px) {
+  #launchTimer {
+    margin: 0 auto;
+    top: 56vh;
+    bottom: auto;
+  }
+}

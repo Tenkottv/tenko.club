@@ -633,7 +633,41 @@ function page(id) {
   }
   return paper("<h2>" + titles[id] + "</h2>" + body);
 }
+const launchPanel = $("#launchTimer");
+let launchTick;
+function openLaunch() {
+  clearTimeout(launchTick);
+  launchPanel.showModal();
+  const target = Date.parse(launchPanel.dataset.launch);
+  if (!Number.isFinite(target)) return;
+  const art = launchPanel.querySelector("pre");
+  launchPanel.querySelector("small").textContent = "DAYS : HOURS : MINS : SECS";
+  function render() {
+    const remaining = target - Date.now();
+    const value = countdown(remaining);
+    const units = ["days", "hours", "minutes", "seconds"];
+    art.textContent = asciiTime(value);
+    art.style.setProperty("--columns", art.textContent.indexOf("\n"));
+    art.setAttribute(
+      "aria-label",
+      value
+        .split(":")
+        .map((n, i) => n + " " + units[i])
+        .join(" "),
+    );
+    launchPanel.querySelector("strong").textContent =
+      remaining > 0 ? "TIME TO LAUNCH" : "LAUNCH TIME REACHED";
+    if (remaining > 0)
+      launchTick = setTimeout(render, ((remaining - 1) % 1000) + 1);
+  }
+  render();
+}
+launchPanel.onclose = () => {
+  if (!launchPanel.open) clearTimeout(launchTick);
+};
+
 function route() {
+  launchPanel.close();
   if (document.body.hasAttribute("data-missing")) moreInfo(-1);
   else if (location.hash) go(location.hash.slice(1));
   else home();
@@ -641,3 +675,4 @@ function route() {
 window.addEventListener("hashchange", route);
 update(false);
 route();
+if (!location.hash && !document.body.hasAttribute("data-missing")) openLaunch();

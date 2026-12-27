@@ -195,6 +195,7 @@
         ><span>Recycle Bin</span></button
       ><button onclick="go('policies')">Policies</button
       ><button onclick="go('privacy')">Privacy</button
+      ><button class="timer-link" onclick="openLaunch()">Launch timer</button
       ><button onclick="home()">Show desktop</button>
     </div>
     <aside id="added" class="out" hidden>
@@ -273,7 +274,7 @@
             d="M15 8l8 8m0-8-8 8"
           />
         </svg></button
-      ><span class="time in">00:00</span>
+      ><button class="time in" onclick="openLaunch()" title="Launch timer" aria-label="Open launch timer">00:00</button>
     </footer>
     <div hidden>
       <img src="/arc.jpg" alt="" /><img src="/twin.jpg" alt="" /><img
@@ -289,6 +290,22 @@
       <div id="contents"></div>
     </dialog>
 
+    <dialog id="launchTimer" data-launch="" aria-labelledby="launchTitle">
+      <form method="dialog" class="line title">
+        <h2 id="launchTitle">&gt;_ Tenko Club — Launch timer</h2>
+        <button class="out" aria-label="Close launch timer">×</button>
+      </form>
+      <section class="in">
+        <strong>LAUNCH DATE</strong>
+        <pre role="img" aria-label="TBC"> _______  ______    _____
+|__   __||  __  \  / ____|
+   | |   | |__| | | |
+   | |   |  __ &lt;  | |
+   | |   | |__| | | |____
+   |_|   |______/  \_____|</pre>
+        <small>&gt; Awaiting confirmation_</small>
+      </section>
+    </dialog>
     <dialog id="cmd" aria-labelledby="product">
       <div class="title line">
         <span><b>C:\</b> &nbsp;Command Prompt — Tenko Club</span

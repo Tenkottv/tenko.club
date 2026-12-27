@@ -53,6 +53,73 @@ function load(t, path = "", blocked = false, prepare = () => {}) {
     key: (key) => d.dispatchEvent(new w.KeyboardEvent("keydown", { key })),
   };
 }
+test("launch opens only on the desktop and can be reopened on phones", (t) => {
+  for (const path of ["", "#folder", "404", "#unknown"]) {
+    const { el, click, w } = load(t, path);
+    const panel = el("#launchTimer");
+    assert.equal(panel.open, !path);
+    if (path) continue;
+    assert.equal(el("#launchTimer pre").getAttribute("aria-label"), "TBC");
+    assert.match(panel.textContent, /Awaiting confirmation/);
+    for (const control of [".time", ".apps .timer-link"]) {
+      panel.close();
+      click(control);
+      assert.ok(panel.open);
+    }
+    w.location.hash = "folder";
+    w.dispatchEvent(new w.HashChangeEvent("hashchange"));
+    assert.ok(!panel.open);
+  }
+});
+
+test("launch handles invalid dates and updates from the wall clock", (t) => {
+  let now = 0;
+  let tick;
+  const cancelled = [];
+  const { el, click } = load(t, "", false, (w) => {
+    w.document.querySelector("#launchTimer").dataset.launch = "invalid";
+    w.Date.now = () => now;
+    w.clearTimeout = (id) => cancelled.push(id);
+    w.setTimeout = (fn, delay) => {
+      assert.equal(delay, 1000);
+      tick = fn;
+      return 42;
+    };
+  });
+  const panel = el("#launchTimer");
+  assert.match(panel.textContent, /Awaiting confirmation/);
+  panel.close();
+  panel.dataset.launch = "1970-01-02T01:02:03Z";
+  click(".time");
+  const art = el("#launchTimer pre");
+  assert.equal(el("#launchTimer small").textContent, "DAYS : HOURS : MINS : SECS");
+  assert.equal(el("#launchTimer strong").textContent, "TIME TO LAUNCH");
+  assert.equal(art.style.getPropertyValue("--columns"), "37");
+  cancelled.length = 0;
+  panel.close();
+  assert.deepEqual(cancelled, [42]);
+  click(".time");
+  assert.deepEqual(cancelled, [42, 42]);
+  cancelled.length = 0;
+  panel.dispatchEvent(new panel.ownerDocument.defaultView.Event("close"));
+  assert.deepEqual(cancelled, []);
+  assert.equal(
+    art.getAttribute("aria-label"),
+    "01 days 01 hours 02 minutes 03 seconds",
+  );
+  assert.match(art.textContent, /###/);
+  now = 90123000;
+  const next = tick;
+  tick = null;
+  next();
+  assert.equal(tick, null);
+  assert.equal(
+    art.getAttribute("aria-label"),
+    "00 days 00 hours 00 minutes 00 seconds",
+  );
+  assert.match(panel.textContent, /LAUNCH TIME REACHED/);
+});
+
 test("More Info, basket, bin and Start preserve context", (t) => {
   const { w, el, click, key } = load(t, "#folder");
   click(".file");
