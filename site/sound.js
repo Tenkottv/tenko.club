@@ -1,6 +1,9 @@
 // Only a user gesture may initialise playback. No audio request is needed.
 const speaker = document.querySelector("#sound");
 const soundKey = "tenko.sound";
+function remembers(key) {
+  return localStorage.getItem(key + ".remember") === "yes";
+}
 let context, playing;
 let clickPending;
 const buffers = new Map();
@@ -12,12 +15,12 @@ function setSound(enabled) {
   if (!enabled) playing?.stop();
 }
 try {
-  setSound(localStorage.getItem(soundKey) !== "off");
+  setSound(!remembers(soundKey) || localStorage.getItem(soundKey) !== "off");
 } catch {
   setSound(true);
 }
 window.addEventListener("storage", (event) => {
-  if (event.key === soundKey || event.key === null)
+  if (event.key === null || (event.key === soundKey && remembers(soundKey)))
     setSound(event.newValue !== "off");
 });
 
@@ -73,7 +76,8 @@ speaker.onclick = () => {
   const enabled = speaker.getAttribute("aria-pressed") !== "true";
   setSound(enabled);
   try {
-    localStorage.setItem(soundKey, enabled ? "on" : "off");
+    if (remembers(soundKey))
+      localStorage.setItem(soundKey, enabled ? "on" : "off");
   } catch {
     // Private browsing can restrict storage. The toggle still works for this page.
   }

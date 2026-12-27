@@ -2,6 +2,16 @@
 
 I built the Collection 001 desktop as a coming-soon catalogue. I can browse the three products, switch to their ASCII descriptions, save items locally, remove them and restore or empty the bin. I can tap the confirmation buttons or type Y or N. Orders, prices, personal information forms and payments are disabled.
 
+## Policy Centre and materials
+
+I open Policies on the desktop or Start menu, or use /#policies. I can open /#terms, /#shipping, /#returns, /#care, /#privacy, /#contact (device storage) and /#complaints directly. The sale terms and GBP postage examples are proposals. I have not enabled purchases, collected addresses or promised overseas delivery. I keep the [release checks and research](docs/decisions/0008-policy-centre.md) separate from customer copy.
+
+I open More Info to see MATERIALS beneath the description. I use PET-G (FDM) and chrome vinyl trim for all three designs. The care guide is also available from the product window. I check this specification against the finished pieces before sale.
+
+I keep basket and speaker changes in memory unless I enable their separate options in Storage. Turning an option on saves the current state over any earlier copy. Turning it off removes the saved copy. Older records without permission are ignored. I can clear site data in the browser to remove all records. The two choices use the matching storage key with a .remember suffix.
+
+For Great Britain I allow 14 calendar days from acceptance to delivery, including making, finishing and packing. I check capacity and carrier cut-offs before accepting an order. The cancellation window is separate. I treat the coffee tool station as storage for a cooled, dry portafilter until I validate the production assembly under tamping loads.
+
 ## Launch timer
 
 I show the launch date as white ASCII on black when the desktop first opens. I can dismiss it with × or Escape and reopen it from Start → Launch timer or the taskbar clock. Direct links and missing pages keep their own view.
@@ -10,7 +20,7 @@ I leave `data-launch` on `#launchTimer` in `site/index.html` empty until the lau
 
 ## Sound effects
 
-I use the pixel speaker beside the basket to mute or enable the interface. The clock hides on narrow phones to leave room for the controls. I play all eight effects at 80% of their original amplitude. Sounds start enabled but wait for interaction. If I open a missing URL directly, the alert waits for my first click. The site remembers my choice on this device. When browser storage is blocked the choice lasts for the current page. Reduced motion also skips the typing taps.
+I use the pixel speaker beside the basket to mute or enable the interface. The clock hides on narrow phones to leave room for the controls. I play all eight effects at 80% of their original amplitude. Sounds start enabled but wait for interaction. If I open a missing URL directly, the alert waits for my first click. I opt in through Storage to remember my choice on this device. When browser storage is blocked the choice lasts for the current page. Reduced motion also skips the typing taps.
 
 ## Local checks
 

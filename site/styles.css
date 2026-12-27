@@ -705,9 +705,25 @@ body {
   margin: 0;
 }
 .spec p {
-  min-height: 100px;
+  min-height: 4.2em;
   max-width: 36ch;
   margin: 22px 0;
+}
+.materials {
+  border-top: 1px dashed #888;
+  margin: 0 0 16px;
+  padding-top: 12px;
+  color: white;
+}
+.materials h3 {
+  font:
+    bold 1em "Courier New",
+    monospace;
+  letter-spacing: 0.08em;
+}
+.console .materials button {
+  display: block;
+  font-size: inherit;
 }
 .buttons {
   display: flex;
@@ -898,6 +914,88 @@ body {
 .paper summary {
   font-weight: bold;
   cursor: pointer;
+}
+.policy-back {
+  padding: 11px 12px;
+  color: navy;
+  text-decoration: underline;
+  align-self: flex-start;
+}
+.policy-status {
+  border-bottom: 1px solid #999;
+  color: #004e4d;
+  padding-bottom: 10px;
+  font:
+    bold 14px/1.4 "Courier New",
+    monospace;
+}
+.policy-index button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  width: 100%;
+  text-align: left;
+  border-top: 1px dotted #999;
+}
+.policy-index button > span:first-child {
+  background: navy;
+  color: white;
+  padding: 4px;
+  font: bold 14px monospace;
+}
+.policy-index small {
+  display: block;
+  font-size: 13px;
+}
+.policy-index button:is(:hover, :focus-visible) {
+  background: navy;
+  color: white;
+  outline-color: white;
+}
+.paper:has(.policy-status, .storage-status) {
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.paper table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.paper caption {
+  text-align: left;
+  font-weight: bold;
+  padding: 8px 0;
+}
+.paper th,
+.paper td {
+  padding: 6px;
+  border: 1px solid #909090;
+  text-align: left;
+}
+.paper thead {
+  background: #e7e7e7;
+}
+.paper td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.paper input[data-remember] {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  accent-color: navy;
+}
+.paper label:has([data-remember]) {
+  cursor: pointer;
+  padding: 10px 0;
+}
+.paper blockquote {
+  margin: 8px 0;
+  padding: 12px;
+  border: 1px dashed #666;
 }
 .actions {
   display: flex;

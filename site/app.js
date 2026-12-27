@@ -75,6 +75,7 @@ function moreInfo(i) {
     : products[i].portrait;
   pic.setAttribute("aria-label", missing ? "404" : name + " in ASCII");
   $(".spec pre").hidden = missing;
+  $(".materials").hidden = missing;
   $(".spec .buttons").innerHTML = missing
     ? `<button class="buy" onclick="location.assign('/#folder')">[ COLLECTION ]</button><button onclick="location.assign('/')">[ DESKTOP ]</button>`
     : `<button class="buy" onclick="add(active,qty[active])">[ ADD TO CART ]</button><button onclick="leaveInfo()">[ BACK ]</button>`;
@@ -126,11 +127,13 @@ const titles = {
     cart: "Shopping Cart",
     bin: "Recycle Bin",
   },
-  policies: "Policies",
+  policies: "Policy Centre",
   shipping: "Delivery",
-  returns: "Returns",
+  returns: "Returns & refunds",
+  care: "Materials & care",
+  complaints: "Contact & complaints",
   privacy: "Privacy",
-  terms: "Terms",
+  terms: "Terms of service",
   p0: names[0],
   p1: names[1],
   p2: names[2],
@@ -324,15 +327,50 @@ function render(id) {
   const w = opened.get(id);
   if (!w) return;
   w.lastElementChild.innerHTML = page(id);
+  if (id === "contact") storageChoices(w);
   if (!w.hidden && !small.matches) place(w, w.offsetLeft, w.offsetTop);
 }
 const key = "tenko.collection001.v1";
-let available = true;
+function storageChoices(panel) {
+  const status = panel.querySelector(".storage-status");
+  for (const input of panel.querySelectorAll("[data-remember]")) {
+    const name = input.dataset.remember === "basket" ? key : soundKey;
+    try {
+      input.checked = remembers(name);
+    } catch {
+      input.disabled = true;
+      status.textContent = "Storage is unavailable. Changes last until reload.";
+    }
+    input.onchange = () => {
+      try {
+        if (input.checked) {
+          const value =
+            name === key
+              ? JSON.stringify([basket, removed])
+              : speaker.getAttribute("aria-pressed") === "true"
+                ? "on"
+                : "off";
+          localStorage.setItem(name, value);
+          localStorage.setItem(name + ".remember", "yes");
+          status.textContent = "Saved on this device.";
+        } else {
+          localStorage.removeItem(name + ".remember");
+          localStorage.removeItem(name);
+          status.textContent = "Saved copy removed.";
+        }
+      } catch {
+        input.checked = !input.checked;
+        status.textContent =
+          "Could not update storage. Check your browser settings.";
+        console.warn("storage_choice_unavailable");
+      }
+    };
+  }
+}
 function readBasket() {
   try {
-    return decodeBasket(localStorage.getItem(key));
+    return decodeBasket(remembers(key) ? localStorage.getItem(key) : null);
   } catch {
-    available = false;
     return decodeBasket(null);
   }
 }
@@ -340,7 +378,9 @@ const [basket, removed] = readBasket(),
   qty = [1, 1, 1];
 const sum = (a) => a.reduce((x, y) => x + y, 0);
 window.addEventListener("storage", (event) => {
+  if (event.key === null || event.key.endsWith(".remember")) render("contact");
   if (event.key !== key && event.key !== null) return;
+  if (event.key === key && !remembers(key)) return;
   const [next, bin] = readBasket();
   basket.splice(0, 3, ...next);
   removed.splice(0, 3, ...bin);
@@ -381,10 +421,9 @@ function emptyBin() {
 function update(save = true) {
   if (save)
     try {
-      localStorage.setItem(key, JSON.stringify([basket, removed]));
-      available = true;
+      if (remembers(key))
+        localStorage.setItem(key, JSON.stringify([basket, removed]));
     } catch {
-      available = false;
       console.warn("basket_storage_unavailable");
       problem(
         "Storage is unavailable. Your basket will only last until you reload.",
@@ -563,7 +602,9 @@ function productPage(i) {
         names[i] +
         '"><div class="line"><h2>' +
         names[i] +
-        '</h2><b>Coming soon</b></div><p>Matte Black / Mirror Chrome</p><div class="actions">' +
+        "</h2><b>Coming soon</b></div><p>Matte Black / Chrome effect</p>" +
+        link("care", "Materials & care") +
+        '<div class="actions">' +
         stepper(i, false) +
         btn("Add to cart", "add(" + i + ",qty[" + i + "])", "out primary") +
         btn("More info", "moreInfo(" + i + ")") +
@@ -576,59 +617,32 @@ function page(id) {
   if (id === "folder" || id === "new") return catalogue(id === "new");
   if (/^p[012]$/.test(id)) return productPage(Number(id[1]));
   if (id === "cart" || id === "bin") return cartPage(id === "bin");
-  const policies = [
-    link("shipping"),
-    link("returns"),
-    link("privacy"),
-    link("terms"),
-  ].join(" · ");
+  const documentPage = document.getElementById("policy-" + id);
+  if (documentPage)
+    return (
+      (id === "policies"
+        ? ""
+        : btn("← Policy Centre", "go('policies')", "policy-back")) +
+      paper("<h2>" + titles[id] + "</h2>" + documentPage.innerHTML)
+    );
   let body = "";
   switch (id) {
     case "about":
       body =
-        "<p>Tenko Club is a collection of accessories for your desk, shelf and bedside. Our first release pairs curved matte black forms with mirror chrome.</p>" +
+        "<p>Tenko Club is a collection of accessories for your desk, shelf and bedside. Our first release pairs matte black with chrome vinyl trim.</p>" +
         link("folder", "Explore Collection 001") +
         " · " +
-        link("contact");
+        link("complaints");
       break;
     case "inbox":
       body =
         "<h3>Collection 001 is coming soon</h3><p>Meet Arc Pocket, Twin Dock and Orbit Tray. You can save items in your basket before orders open.</p>" +
         link("new", "View collection");
       break;
-    case "contact":
-      body =
-        note(
-          available
-            ? "This browser can remember your basket and Recycle Bin. Remove the items and empty the bin to clear them."
-            : "Browser storage is unavailable. Changes will be lost when you reload.",
-        ) + link("privacy");
-      break;
     case "help":
       body =
         "<details open><summary>How do I browse?</summary>Open My Collection and choose a product. More Info opens its terminal.</details><details><summary>Can I order?</summary>Orders are closed. Saving products does not reserve stock.</details><details><summary>How do I restore an item?</summary>Open the Recycle Bin, select Restore and confirm with Y.</details>" +
-        link("contact");
-      break;
-    case "policies":
-      body = policies;
-      break;
-    case "shipping":
-      body = note(
-        "Delivery destinations, times and fees will be available before orders open.",
-      );
-      break;
-    case "returns":
-      body = note("Return instructions will be available before orders open.");
-      break;
-    case "privacy":
-      body = note(
-        "Your sound preference, basket and Recycle Bin stay in this browser until you clear them or clear site data. This website uses no tracking cookies or analytics. Web hosting providers process requests to serve the site.",
-      );
-      break;
-    case "terms":
-      body = note(
-        "The collection is coming soon. Product designs may change. Adding an item to your basket does not place an order or reserve stock.",
-      );
+        link("policies");
       break;
   }
   return paper("<h2>" + titles[id] + "</h2>" + body);

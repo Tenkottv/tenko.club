@@ -10,7 +10,7 @@
 
     <meta
       name="description"
-      content="Explore Arc Pocket, Twin Dock and Orbit Tray from Tenko Club. Matte black, mirror chrome and a desktop collection coming soon."
+      content="Explore Arc Pocket, Twin Dock and Orbit Tray from Tenko Club. Matte black, chrome-effect detailing and a desktop collection coming soon."
     />
     <link rel="icon" href="/favicon.svg" />
     <link rel="stylesheet" href="/styles.css" />
@@ -324,8 +324,14 @@
             <pre>
 Collection : 001
 Colour     : Matte Black
-Finish     : Mirror Chrome</pre>
+Finish     : Chrome effect</pre>
             <p id="description"></p>
+            <section class="materials" aria-label="Materials">
+              <h3>MATERIALS</h3>
+              PET-G (FDM)<br />
+              Chrome vinyl trim
+              <button onclick="go('care')">[ Care guide ]</button>
+            </section>
             <div class="buttons"></div>
           </div>
         </div>
@@ -366,5 +372,541 @@ Finish     : Mirror Chrome</pre>
         <div>Y / N &gt; <span class="cursor">_</span></div>
       </div>
     </dialog>
+    <template id="policy-policies">
+      <p class="policy-status">Collection 001 · Orders are closed</p>
+      <p>
+        Browse the catalogue now. Our proposed sale terms and delivery rates are
+        here for reference.
+      </p>
+      <div class="policy-index">
+        <button data-page="terms" onclick="go('terms')">
+          <span aria-hidden="true">01</span
+          ><span
+            ><b>Terms of service</b
+            ><small>Using the catalogue and ordering</small></span
+          >
+        </button>
+        <button data-page="shipping" onclick="go('shipping')">
+          <span aria-hidden="true">02</span
+          ><span
+            ><b>Delivery</b
+            ><small>UK rates and international postage</small></span
+          >
+        </button>
+        <button data-page="returns" onclick="go('returns')">
+          <span aria-hidden="true">03</span
+          ><span
+            ><b>Returns &amp; refunds</b
+            ><small>Cancellations, faults and refunds</small></span
+          >
+        </button>
+        <button data-page="care" onclick="go('care')">
+          <span aria-hidden="true">04</span
+          ><span
+            ><b>Materials &amp; care</b
+            ><small>Finish, cleaning and safe use</small></span
+          >
+        </button>
+        <button data-page="privacy" onclick="go('privacy')">
+          <span aria-hidden="true">05</span
+          ><span
+            ><b>Privacy</b><small>How this site uses your data</small></span
+          >
+        </button>
+        <button data-page="contact" onclick="go('contact')">
+          <span aria-hidden="true">06</span
+          ><span
+            ><b>Storage</b
+            ><small>Choose what this device remembers</small></span
+          >
+        </button>
+        <button data-page="complaints" onclick="go('complaints')">
+          <span aria-hidden="true">07</span
+          ><span
+            ><b>Contact &amp; complaints</b
+            ><small>Support and reporting a problem</small></span
+          >
+        </button>
+      </div>
+    </template>
+    <template id="policy-terms">
+      <p class="policy-status">Catalogue open · Sales terms proposed</p>
+      <p>
+        Tenko Club is a catalogue of desk accessories. You can browse and save
+        items. A basket, countdown or product listing does not reserve stock,
+        take payment or create a contract.
+      </p>
+      <h3>Using the website</h3>
+      <p>
+        You may share links and keep copies of this information. Site content
+        and designs belong to their owners. Buying an item does not transfer
+        rights to reproduce protected designs commercially. This does not
+        restrict uses permitted by law. Please do not interfere with the site or
+        use it fraudulently.
+      </p>
+      <h3>Before we take orders</h3>
+      <p>
+        We will identify the legal seller, geographical address, contact
+        details, delivery areas and applicable registration details before
+        accepting purchases. These proposed terms cover personal purchases of
+        physical goods in Great Britain.
+      </p>
+      <h3>Ordering and payment</h3>
+      <p>
+        Review the measurements, materials, intended use, quantities, delivery
+        address and full cost. You can correct mistakes before choosing
+        <b>Order and pay</b>. That action commits you to payment if we accept.
+        We will show payment methods and any restrictions before ordering.
+      </p>
+      <p>
+        Prices will be in GBP including applicable VAT and unavoidable charges.
+        Where delivery depends on your basket or address we will show the
+        calculation and update the total as soon as possible. Optional upgrades
+        need your agreement.
+      </p>
+      <p>
+        We will acknowledge your order electronically. A receipt alone is not
+        acceptance. After checking availability, payment and delivery, we accept
+        by sending an express confirmation. That is when we take payment and the
+        contract begins. If we cannot accept, we will explain promptly, release
+        any authorisation and return money taken without undue delay. We will
+        ask before changing an item or price.
+      </p>
+      <h3>Your order record</h3>
+      <p>
+        We deliver in Great Britain within 14 calendar days of accepting your
+        order. This includes making, finishing, packing and delivery.
+      </p>
+      <p>
+        We will email the order details, agreed delivery window, terms and
+        cancellation information in English in a form you can save. Keep a copy.
+        Later updates do not change accepted orders.
+      </p>
+      <h3>Quality and responsibility</h3>
+      <p>
+        Goods must match their description, be of satisfactory quality and be
+        fit for their purpose, including a particular use you make known and
+        reasonably rely on us to meet. We are responsible for foreseeable loss
+        caused by our breach or failure to take reasonable care. We do not
+        exclude liability for fraud, death or injury caused by negligence, or
+        any liability the law does not allow us to exclude.
+      </p>
+      <p>
+        Nothing limits your statutory rights. The law of the part of the UK
+        where you live applies to UK consumer purchases. You can use your local
+        courts. Any mandatory protections and court rights you have elsewhere
+        remain.
+      </p>
+      <p>Read the related policies before ordering.</p>
+      <button class="link" onclick="go('shipping')">Delivery</button> ·
+      <button class="link" onclick="go('returns')">
+        Returns &amp; refunds
+      </button>
+      · <button class="link" onclick="go('complaints')">Complaints</button>
+    </template>
+    <template id="policy-care">
+      <p class="policy-status">Collection 001 · Indoor organisers</p>
+      <h3>Materials</h3>
+      <p>PET-G (FDM)<br />Chrome vinyl trim</p>
+      <p>
+        The body is built in layers. Fine lines can be visible on the surface.
+        The reflective finish is vinyl, not solid metal. A crack, sharp edge or
+        peeling trim is not a normal surface variation.
+      </p>
+      <h3>Everyday use</h3>
+      <p>
+        Stand the organiser on a flat, stable surface away from the edge. Keep
+        the load balanced. Lift it by the body, not the trim.
+      </p>
+      <p>
+        Keep away from hot surfaces, steam and hot drinkware. These organisers
+        are not intended for direct food contact.
+      </p>
+      <h3>Coffee tool station</h3>
+      <p>
+        Only store a cooled, dry portafilter that sits flat without rocking.
+        Do not tamp on the station. Remove the portafilter and use a dedicated
+        tamping mat or stand. Keep loose coffee and liquids out of the pockets.
+      </p>
+      <h3>Cleaning</h3>
+      <p>
+        Wipe gently with a soft, slightly damp cloth and dry promptly. Do not
+        soak, scrub, use solvents or put in the dishwasher.
+      </p>
+      <h3>Damage or loose parts</h3>
+      <p>
+        If the body splits, develops a sharp edge or the trim comes loose, stop
+        using it. Keep loose pieces away from children and retain the product
+        reference for a safety report.
+      </p>
+      <button class="link" onclick="go('complaints')">
+        Reporting a problem
+      </button>
+    </template>
+    <template id="policy-complaints">
+      <p class="policy-status">Pre-launch · Orders are closed</p>
+      <p>
+        The desktop Inbox is for announcements. It cannot send messages. Our
+        direct customer service and returns details will appear here before
+        orders open. Please do not send parcels or payment details.
+      </p>
+      <h3>How to raise a concern</h3>
+      <p>
+        For a product issue, keep the item name, reference or batch and a short
+        description of what happened. For a safety concern, stop using the item
+        first. Photos can help but are optional.
+      </p>
+      <p>
+        Once sales open, contact the seller by email or post with your order
+        reference if available, the issue and the outcome you would like. We aim
+        to acknowledge complaints within two working days and respond within 14
+        calendar days. If we need longer we will explain why and when to expect
+        an update.
+      </p>
+      <p>
+        We will explain our decision, any remedy and how to use any applicable
+        dispute resolution scheme. You can seek independent advice or use the
+        courts without completing our process.
+      </p>
+      <p>
+        For independent help now, see
+        <a href="https://www.gov.uk/consumer-protection-rights"
+          >UK consumer advice</a
+        >. You can also
+        <a
+          href="https://www.gov.uk/guidance/consumer-products-reporting-product-safety-issues"
+          >report a product safety concern</a
+        >.
+      </p>
+      <button class="link" onclick="go('privacy')">Privacy complaints</button>
+    </template>
+    <template id="policy-shipping">
+      <p class="policy-status">Proposed rates · No orders or dispatches yet</p>
+      <p>
+        We plan to start with England, Scotland and Wales. Northern Ireland and
+        overseas destinations are not currently available. Prices below are
+        Royal Mail online postage examples checked 27 December 2026, in GBP. We
+        will confirm eligible addresses, packed size and the total before taking
+        payment.
+      </p>
+      <table>
+        <caption>
+          Great Britain · GBP per packed order
+        </caption>
+        <thead>
+          <tr>
+            <th>Parcel</th>
+            <th>Tracked 48</th>
+            <th>Tracked 24</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Small to 2 kg</th>
+            <td>3.75</td>
+            <td>4.80</td>
+          </tr>
+          <tr>
+            <th>Medium to 2 kg</th>
+            <td>5.70</td>
+            <td>6.75</td>
+          </tr>
+          <tr>
+            <th>Medium over 2 to 10 kg</th>
+            <td>7.55</td>
+            <td>8.80</td>
+          </tr>
+          <tr>
+            <th>Medium over 10 to 20 kg</th>
+            <td>12.25</td>
+            <td>14.30</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Small parcels fit within 45 × 35 × 16 cm. Medium parcels fit within 61 ×
+        46 × 46 cm. We use the smallest suitable box including protective
+        packing. A delivery cost already included in your total is not charged
+        again.
+      </p>
+      <h3>Delivery times</h3>
+      <p>
+        We deliver in Great Britain within 14 calendar days of accepting your
+        order. This includes making, finishing, packing and delivery. Weekends
+        and bank holidays count towards the 14 days.
+      </p>
+      <p>
+        We send tracking when we dispatch. Tracked 48 aims for two to three
+        working days in transit and Tracked 24 aims for the next working day.
+        These estimates are included in the 14 days. Upgrading changes transit
+        time only.
+      </p>
+      <details>
+        <summary>International Tracked · example postage</summary>
+        <p>
+          These are illustrative base rates only. Destination taxes, duty and
+          handling may apply. We will confirm charges and who pays before
+          opening each route. There is no single worldwide rate.
+        </p>
+        <table>
+          <caption>
+            GBP by destination and packed weight
+          </caption>
+          <thead>
+            <tr>
+              <th>Destination</th>
+              <th>To 500 g</th>
+              <th>To 1 kg</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>Ireland (Republic)</th>
+              <td>8.80</td>
+              <td>8.80</td>
+            </tr>
+            <tr>
+              <th>France</th>
+              <td>10.85</td>
+              <td>11.15</td>
+            </tr>
+            <tr>
+              <th>Germany</th>
+              <td>9.40</td>
+              <td>9.95</td>
+            </tr>
+            <tr>
+              <th>Netherlands</th>
+              <td>10.10</td>
+              <td>10.85</td>
+            </tr>
+            <tr>
+              <th>Spain</th>
+              <td>10.20</td>
+              <td>11.40</td>
+            </tr>
+            <tr>
+              <th>Canada</th>
+              <td>14.44</td>
+              <td>20.27</td>
+            </tr>
+            <tr>
+              <th>Japan</th>
+              <td>15.70</td>
+              <td>21.45</td>
+            </tr>
+            <tr>
+              <th>Australia</th>
+              <td>15.85</td>
+              <td>19.40</td>
+            </tr>
+            <tr>
+              <th>New Zealand</th>
+              <td>16.30</td>
+              <td>20.25</td>
+            </tr>
+            <tr>
+              <th>USA</th>
+              <td>14.25</td>
+              <td>17.53</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+      <h3>Delays, loss or damage</h3>
+      <p>
+        If we expect a delay, we will contact you promptly. If we refuse
+        delivery or miss an essential
+        deadline, you can end the contract immediately. Otherwise you may set an
+        appropriate extra period and cancel if we miss it. We refund payments
+        due without undue delay.
+      </p>
+      <p>
+        We deal with the carrier. We bear the risk until you or your nominated
+        recipient physically receives the goods, except if you independently
+        appoint a carrier we did not offer. In that case risk passes on handover
+        to that carrier. Ownership passes when we have received full payment and
+        delivered the goods.
+      </p>
+      <button class="link" onclick="go('returns')">
+        Returns &amp; refunds
+      </button>
+    </template>
+    <template id="policy-returns">
+      <p class="policy-status">Proposed sales policy · Orders closed</p>
+      <h3>Changing your mind</h3>
+      <p>
+        Cancel a standard online purchase without giving a reason from ordering
+        until 14 days after the day you or your nominated recipient receives it.
+        For goods arriving separately under one order, count from the last
+        delivery. Tell us by a clear statement by email, post or telephone
+        before the deadline. You do not need our permission or the form below.
+      </p>
+      <p>
+        Send the goods back without undue delay and within 14 days of telling
+        us, unless we offer collection. Keep proof of posting. Pack them
+        securely. Original packaging is not essential. You pay direct
+        change-of-mind postage only if disclosed before purchase and we have not
+        agreed to pay. No restocking fees apply.
+      </p>
+      <p>
+        The returns address will be confirmed before sales open. Please do not
+        send anything now.
+      </p>
+      <h3>Refunds</h3>
+      <p>
+        Full cancellation includes our least expensive standard delivery, but
+        not the extra cost of a faster service. For a partial return we refund
+        the goods and any delivery difference due. You may inspect goods as in a
+        shop. Where legally permitted, we may deduct only actual loss in value
+        caused by handling beyond that.
+      </p>
+      <p>
+        We refund without undue delay and within 14 days of getting the goods or
+        evidence of posting, whichever comes first. If we offered collection or
+        supplied no goods, the deadline is 14 days from your notice. We use the
+        original payment method without fees unless you expressly agree
+        otherwise.
+      </p>
+      <details>
+        <summary>Personalised items and exceptions</summary>
+        <p>
+          Items genuinely made to your specifications or clearly personalised
+          may be excluded from change-of-mind returns if identified before
+          purchase. Standard products made after ordering and sale items keep
+          their usual rights. Fault remedies always apply.
+        </p>
+        <p>
+          If we omit required cancellation information the period can extend by
+          up to 12 months. If we supply it during that extension, you have 14
+          days after receiving it. We cannot deduct for handling if we failed to
+          provide required cancellation information.
+        </p>
+      </details>
+      <h3>Faulty, damaged or incorrect goods</h3>
+      <p>
+        Tell us what went wrong and provide reasonable proof of purchase. Photos
+        are optional. We arrange return or collection and cover reasonable
+        costs. Stop using unsafe items and contact us before posting.
+      </p>
+      <p>
+        You normally have 30 days from the day after delivery and transfer of
+        ownership to reject non-conforming goods for a full refund. If you
+        request or agree to a repair or replacement the clock pauses. If still
+        faulty afterwards you get the remaining time or seven days, whichever is
+        longer.
+      </p>
+      <p>
+        You may choose repair or replacement unless impossible or
+        disproportionate. We cover necessary costs and act within a reasonable
+        time without significant inconvenience. If one attempt fails, neither
+        remedy is possible or we miss those standards, you can usually choose a
+        price reduction or final rejection.
+      </p>
+      <p>
+        For these later remedies, faults appearing within six months are
+        generally presumed present on delivery unless disproved or incompatible
+        with the goods or fault. This presumption does not apply to short-term
+        rejection. After six months you may need to show the fault existed at
+        delivery. Six months is not a warranty limit.
+      </p>
+      <p>
+        On final rejection of these products there is normally no deduction for
+        use in the first six months. A fair deduction may apply later. We issue
+        a statutory refund without undue delay and within 14 days of agreeing
+        entitlement. Your statutory rights remain.
+      </p>
+      <details>
+        <summary>Model cancellation form</summary>
+        <p>
+          Optional. Copy and send this statement to the seller at the
+          geographical or email address in your order confirmation. This page
+          does not submit information.
+        </p>
+        <blockquote>
+          To: seller name and address<br />I/We hereby give notice that I/we
+          cancel my/our contract of sale of the following goods:<br />Goods:<br />Ordered
+          on / received on:<br />Name(s):<br />Address:<br />Signature(s) if on
+          paper:<br />Date:
+        </blockquote>
+      </details>
+      <button class="link" onclick="go('complaints')">
+        Contact &amp; complaints
+      </button>
+    </template>
+    <template id="policy-privacy">
+      <p class="policy-status">Catalogue privacy · 27 December 2026</p>
+      <p>
+        Tenko Club is a pre-launch catalogue. We have no public checkout,
+        sign-up or message form. We do not collect payment details or use
+        advertising trackers or analytics on this site.
+      </p>
+      <h3>Hosting and security</h3>
+      <p>
+        GitHub Pages processes technical request information, including your IP
+        address, for security. Our legitimate interest is to serve and protect
+        this site. See
+        <a
+          href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+          >GitHub’s privacy statement</a
+        >
+        for its processing, retention and international safeguards.
+      </p>
+      <h3>What stays in this browser</h3>
+      <p>
+        By default this page keeps the basket, Recycle Bin and sound preference
+        in memory. You can choose which to remember across visits. We use
+        browser local storage, not tracking cookies. We check your storage
+        choices to respect them. The timer uses your device clock.
+      </p>
+      <p>
+        With your permission, tenko.collection001.v1 stores item quantities and
+        removed items, and tenko.sound stores the speaker choice. Each has a
+        separate permission record. They stay until you turn off the relevant
+        choice or clear site data. Anyone using this browser profile may see
+        saved items. If storage is blocked, changes may last only until reload.
+      </p>
+      <button class="link" onclick="go('contact')">
+        Manage storage choices
+      </button>
+      <h3>Rights and concerns</h3>
+      <p>
+        Depending on the circumstances, you can request access, correction,
+        erasure, restriction or portability, object to processing based on
+        legitimate interests and withdraw consent without affecting earlier
+        lawful use. We normally respond to rights requests within one month. We
+        will acknowledge privacy complaints within 30 days, investigate without
+        undue delay and explain the outcome.
+      </p>
+      <p>
+        Direct contact details are pending. You can
+        <a href="https://ico.org.uk/make-a-complaint/">complain to the ICO</a>
+        or seek a court remedy. Before opening orders we will publish the legal
+        seller and controller details and explain any additional processing.
+      </p>
+    </template>
+    <template id="policy-contact">
+      <p>
+        Choose what this browser remembers after you leave. Both options start
+        off. Changing a choice does not place an order.
+      </p>
+      <label
+        ><input type="checkbox" data-remember="basket" /> Remember basket and
+        Recycle Bin</label
+      >
+      <label
+        ><input type="checkbox" data-remember="sound" /> Remember sound
+        preference</label
+      >
+      <p>
+        Turning a choice off removes its saved copy from this browser. Items in
+        this window stay until reload. Enabling a choice saves the current state
+        in place of any older copy.
+      </p>
+      <p role="status" class="storage-status"></p>
+      <button class="link" onclick="go('privacy')">
+        Privacy and device storage
+      </button>
+    </template>
   </body>
 </html>
